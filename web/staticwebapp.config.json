@@ -1,0 +1,10 @@
+{
+  "routes": [
+    { "route": "/viewer", "rewrite": "/viewer.html" },
+    { "route": "/diag", "rewrite": "/diag.html" }
+  ],
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN"
+  }
+}

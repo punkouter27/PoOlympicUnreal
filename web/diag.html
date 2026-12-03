@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PoOlympicUnreal — /diag UNITE v3.1 Diagnostics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">Po<span>Olympic</span>Unreal · /diag</div>
+    <nav>
+      <a href="index.html">Tournament</a>
+      <a href="viewer.html">Viewer</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>UNITE v3.1 Contract & World Envelope</h2>
+      <div id="world-box" class="muted">Loading...</div>
+    </section>
+
+    <section class="card">
+      <h2>Locked Creatures (<code>contracts.lock.json</code>)</h2>
+      <div id="creatures-box" class="grid-5"></div>
+    </section>
+
+    <section class="card">
+      <h2>Policy Inventory (<code>agents/registry.json</code>)</h2>
+      <div id="policies-box" class="muted">Loading...</div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="diag-build">Loading build stamp...</span>
+    <span>Virtual Simulation Only (R21/R43 hardware gate owned by PoRobotTrain)</span>
+  </footer>
+
+  <script type="module">
+    async function loadDiag() {
+      const [lock, world, reg, ver] = await Promise.all([
+        fetch('data/contracts.lock.json').then(r => r.json()),
+        fetch('data/world.json').then(r => r.json()),
+        fetch('data/registry.json').then(r => r.json()),
+        fetch('version.json').then(r => r.json()),
+      ]);
+      document.getElementById('diag-build').textContent = `Build ${ver.version} · commit ${ver.commit}`;
+      document.getElementById('world-box').innerHTML =
+        `<span class="chip ok">WORLD INSIDE ENVELOPE</span> gravity=[${world.gravity.join(', ')}] · MuJoCo ${world.mujoco_version} · control_dt=${world.control_dt}s · slope<=${world.terrain_slope_max_deg}deg · condim=${world.condim}`;
+
+      const cBox = document.getElementById('creatures-box');
+      cBox.innerHTML = '';
+      for (const c of lock.creatures) {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `<strong>${c.id}</strong><div class="chip ok">v${c.contract_version} · ${c.n_obs}/${c.n_action}</div>
+          <div class="muted">iface: ${c.hashes.interface_sha256_16}</div>
+          <div class="muted">morph: ${c.hashes.morphology_sha256.slice(0,12)}</div>`;
+        cBox.appendChild(div);
+      }
+
+      const pBox = document.getElementById('policies-box');
+      if (!reg.policies.length) {
+        pBox.innerHTML = '<span class="chip warn">No portable brains published yet (training in progress)</span>';
+      } else {
+        pBox.innerHTML = reg.policies.map(p =>
+          `<div><span class="chip ${p.portable ? 'ok' : 'warn'}">${p.portable ? 'PORTABLE' : p.tier}</span> <strong>${p.creature}</strong> — ${p.name} (iface ${p.interface_sha256_16})</div>`
+        ).join('');
+      }
+    }
+    loadDiag();
+  </script>
+</body>
+</html>

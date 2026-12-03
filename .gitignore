@@ -1,0 +1,24 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Unreal Engine generated
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.sln
+*.vcxproj*
+.vs/
+Plugins/UnrealRoboticsLab/
+
+# Web build output
+web/dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log

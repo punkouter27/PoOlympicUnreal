@@ -1,0 +1,43 @@
+﻿{
+    "FileVersion":  3,
+    "EngineAssociation":  "5.8",
+    "Category":  "",
+    "Description":  "PoOlympicUnreal: Autonomous UNITE v3.1 humanoids (Unitree R1, Matt, Zombie, Grandma, Kim) competing across 11 MuJoCo 4.1.0 stadium events",
+    "Modules":  [
+                    {
+                        "Name":  "PoOlympicUnreal",
+                        "Type":  "Runtime",
+                        "LoadingPhase":  "Default"
+                    }
+                ],
+    "Plugins":  [
+                    {
+                        "Name":  "PythonScriptPlugin",
+                        "Enabled":  true
+                    },
+                    {
+                        "Name":  "NNERuntimeORT",
+                        "Enabled":  true
+                    },
+                    {
+                        "Name":  "NNERuntimeBasicCpu",
+                        "Enabled":  true
+                    },
+                    {
+                        "Name":  "Niagara",
+                        "Enabled":  true
+                    },
+                    {
+                        "Name":  "Metasound",
+                        "Enabled":  true
+                    },
+                    {
+                        "Name":  "IKRig",
+                        "Enabled":  true
+                    },
+                    {
+                        "Name":  "UnrealRoboticsLab",
+                        "Enabled":  true
+                    }
+                ]
+}

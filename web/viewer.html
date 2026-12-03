@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PoOlympicUnreal — Stadium Viewer & Instant Replay</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">Po<span>Olympic</span>Unreal · <span id="event-title">Stadium Viewer</span></div>
+    <nav>
+      <a href="index.html">Menu</a>
+      <button id="btn-replay">Instant Replay</button>
+      <a href="diag.html">/diag</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <canvas id="stage" width="1200" height="440"></canvas>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px;">
+        <span id="hud-line" class="chip ok">MuJoCo 4.1.0 · 50 Hz · Real Earth</span>
+        <span id="standings-line" class="muted">Loading replay trajectory...</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Press R for Instant Replay · Purely Virtual Simulation</span>
+    <span>UNITE v3.1 (interface baa53c0e2ab34bc8)</span>
+  </footer>
+
+  <script type="module">
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const COLORS = { unitree_r1_a5: '#38bdf8', matt: '#f5c542', zombie: '#4ade80', grandma: '#f472b6', kim: '#c084fc', BYE: '#475569' };
+
+    async function run() {
+      let replay = null;
+      try {
+        replay = await fetch('data/replays/e01_showcase.ref.json').then(r => r.ok ? r.json() : null);
+      } catch {}
+
+      if (replay) {
+        document.getElementById('event-title').textContent = `E${String(replay.event_number).padStart(2,'0')} ${replay.event_name}`;
+        document.getElementById('standings-line').textContent = replay.standings
+          .filter(s => s.creature_id !== 'BYE')
+          .slice(0, 3)
+          .map(s => `${s.place}. ${s.label} (${s.creature_id}) ${s.points}pts`)
+          .join(' · ');
+      }
+
+      let frameIdx = 0;
+      document.getElementById('btn-replay').onclick = () => { frameIdx = 0; };
+      window.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r') frameIdx = 0; });
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // Stadium floor & 8 lane stripes
+        ctx.fillStyle = '#5c1818';
+        ctx.fillRect(0, 260, canvas.width, 180);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        for (let i = 0; i < 8; i++) {
+          const y = 275 + i * 20;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+        }
+        // Render MuJoCo body points per lane from real trajectory
+        if (replay && replay.lanes) {
+          replay.lanes.forEach((lane, lIdx) => {
+            if (!lane || !lane.frames || !lane.frames.length) return;
+            const f = lane.frames[frameIdx % lane.frames.length];
+            const col = COLORS[lane.creature] || '#ffffff';
+            ctx.fillStyle = col;
+            const baseY = 285 + lIdx * 18;
+            f.xpos.forEach((p, bIdx) => {
+              const x = 180 + lIdx * 110 + p[0] * 140;
+              const y = baseY - p[2] * 140;
+              ctx.beginPath();
+              ctx.arc(x, y, bIdx === 0 ? 7 : 4, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          });
+          frameIdx++;
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+    run();
+  </script>
+</body>
+</html>

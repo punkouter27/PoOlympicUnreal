@@ -1,0 +1,14 @@
+{
+  "glb": [
+    "Stadium_UE5",
+    "EventProps_UE5"
+  ],
+  "creatures": [
+    "unitree_r1_a5",
+    "matt",
+    "zombie",
+    "grandma",
+    "kim"
+  ],
+  "wavs": 47
+}

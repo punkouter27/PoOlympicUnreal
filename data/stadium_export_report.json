@@ -1,0 +1,33 @@
+{
+  "blender_version": "5.2.3",
+  "stadium": {
+    "stadium_glb": "Content\\Environments\\Stadium\\Stadium_UE5.glb",
+    "stadium_glb_bytes": 24904284,
+    "upgraded_materials": [
+      "Track_Red",
+      "IronPedestal",
+      "Steel",
+      "Line_White",
+      "Break_Green",
+      "Hazard_Yellow"
+    ],
+    "scene_objects": 1745,
+    "e14_ramp_adjusted": 0,
+    "synthesized_missing_anchors": [],
+    "playable_event_anchors_verified": 88
+  },
+  "props": {
+    "props_glb": "Content\\Environments\\Props\\EventProps_UE5.glb",
+    "props_glb_bytes": 123728,
+    "prop_objects": [
+      "CrabRail",
+      "FinishArch_Crossbar",
+      "FinishArch_PillarL",
+      "FinishArch_PillarR",
+      "PoolCube",
+      "SlalomPole",
+      "StartBlock",
+      "TrenchPost"
+    ]
+  }
+}

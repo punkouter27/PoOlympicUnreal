@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PoOlympicUnreal — UNITE v3.1 Stadium Showcase</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">Po<span>Olympic</span>Unreal <span class="chip">UNITE v3.1</span></div>
+    <nav>
+      <a href="index.html">Tournament</a>
+      <a href="viewer.html">Live Viewer</a>
+      <a href="diag.html">/diag</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>5-Athlete Launch Roster (100% Virtual Simulation)</h2>
+      <p class="muted">Tap any athlete to fill all 8 lanes, or tap an individual lane below to mix the cast (or set BYE). All athletes speak the shared 131-in / 28-out UNITE v3.1 contract.</p>
+      <div id="roster" class="grid-5"></div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2>8-Lane Heat Lineup</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-mixed">Mixed Cast</button>
+          <button id="btn-run-all" class="primary">Run All 11 Events</button>
+          <button id="btn-play" class="primary">Watch Selected Heat</button>
+        </div>
+      </div>
+      <div id="lanes" class="grid-8" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="card">
+      <h2>Official 11 Playable Stadium Events</h2>
+      <div id="events" class="grid-events"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="demo-status">Idle Demo Mode: arms after 30s inactivity</span>
+    <span id="version-stamp">PoOlympicUnreal · MuJoCo 4.1.0 · UNITE v3.1</span>
+  </footer>
+
+  <script type="module">
+    import { IdleDemoClock } from './idle.js';
+
+    const ROSTER = [
+      { id: 'unitree_r1_a5', name: 'UNITREE R1', letter: 'R', role: '26/28 roles · Flagship' },
+      { id: 'matt',          name: 'MATT',       letter: 'M', role: '28/28 roles' },
+      { id: 'zombie',        name: 'ZOMBIE',     letter: 'Z', role: '26/28 roles' },
+      { id: 'grandma',       name: 'GRANDMA',    letter: 'G', role: '28/28 roles' },
+      { id: 'kim',           name: 'KIM',        letter: 'K', role: '28/28 roles' }
+    ];
+    const PLAYABLE_IDS = new Set([1, 5, 8, 9, 10, 11, 12, 13, 14, 19, 27]);
+    let lanes = ['unitree_r1_a5','matt','zombie','grandma','kim','unitree_r1_a5','kim','matt'];
+    let selectedEvent = 1;
+
+    const eloStore = JSON.parse(localStorage.getItem('PoOlympicUnreal.Elo') || '{}');
+    const getElo = (id) => Math.round(eloStore[id] ?? 1000);
+
+    function renderRoster() {
+      const el = document.getElementById('roster');
+      el.innerHTML = '';
+      for (const a of ROSTER) {
+        const btn = document.createElement('button');
+        btn.innerHTML = `<strong>${a.name}</strong><div class="muted">${a.role}</div><div class="chip">ELO ${getElo(a.id)}</div>`;
+        btn.onclick = () => { lanes = Array(8).fill(a.id); renderLanes(); };
+        el.appendChild(btn);
+      }
+    }
+
+    function renderLanes() {
+      const el = document.getElementById('lanes');
+      el.innerHTML = '';
+      const cycle = [...ROSTER.map(r => r.id), 'BYE'];
+      lanes.forEach((cid, idx) => {
+        const r = ROSTER.find(x => x.id === cid);
+        const label = r ? `${r.letter}${idx + 1}` : 'BYE';
+        const btn = document.createElement('button');
+        btn.className = 'slot-btn';
+        btn.innerHTML = `<div class="chip">${label}</div><div>${r ? r.name : 'BYE'}</div>`;
+        btn.onclick = () => {
+          lanes[idx] = cycle[(cycle.indexOf(cid) + 1) % cycle.length];
+          renderLanes();
+        };
+        el.appendChild(btn);
+      });
+    }
+
+    async function init() {
+      renderRoster();
+      renderLanes();
+      const cat = await fetch('data/events_catalog.json').then(r => r.json());
+      const evEl = document.getElementById('events');
+      const playable = cat.events.filter(e => PLAYABLE_IDS.has(e.number));
+      const drawEvents = () => {
+        evEl.innerHTML = '';
+        for (const e of playable) {
+          const btn = document.createElement('button');
+          btn.className = 'event-tile' + (e.number === selectedEvent ? ' selected' : '');
+          btn.innerHTML = `<div><span class="chip">E${String(e.number).padStart(2,'0')}</span> <strong>${e.name}</strong></div>
+            <div class="muted">${e.skill}</div><div class="muted">${e.rules}</div>`;
+          btn.onclick = () => { selectedEvent = e.number; drawEvents(); };
+          evEl.appendChild(btn);
+        }
+      };
+      drawEvents();
+
+      document.getElementById('btn-mixed').onclick = () => {
+        lanes = ['unitree_r1_a5','matt','zombie','grandma','kim','unitree_r1_a5','kim','matt'];
+        renderLanes();
+      };
+      document.getElementById('btn-play').onclick = () => {
+        sessionStorage.setItem('PoOlympicUnreal.Lanes', JSON.stringify(lanes));
+        window.location.href = `viewer.html?event=${selectedEvent}`;
+      };
+      document.getElementById('btn-run-all').onclick = () => {
+        sessionStorage.setItem('PoOlympicUnreal.Lanes', JSON.stringify(lanes));
+        window.location.href = `viewer.html?series=1`;
+      };
+
+      const clock = new IdleDemoClock(30.0, () => {
+        document.getElementById('demo-status').textContent = 'Idle Demo Mode active — launching viewer...';
+        window.location.href = 'viewer.html?demo=1';
+      });
+      ['pointerdown','keydown','touchstart'].forEach(evt => window.addEventListener(evt, () => clock.reset()));
+      let last = performance.now();
+      setInterval(() => {
+        const now = performance.now();
+        clock.advance((now - last) / 1000.0);
+        last = now;
+      }, 200);
+    }
+    init();
+  </script>
+</body>
+</html>

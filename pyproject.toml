@@ -1,0 +1,25 @@
+[project]
+name = "poolympic-unreal"
+version = "0.1.0"
+description = "PoOlympicUnreal — UE 5.8 + MuJoCo 4.1.0 + UNITE v3.1 autonomous athletic stadium simulation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mujoco==4.1.0",
+    "numpy>=2.0",
+    "onnxruntime>=1.20",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.9",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = ["unite/*.gen.py", "tools/blender/stadium", "tools/blender/props", "Plugins"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

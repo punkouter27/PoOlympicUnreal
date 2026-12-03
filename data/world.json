@@ -1,0 +1,31 @@
+{
+  "_comment": "PoOlympicUnreal real-Earth world contract (UNITE v3.1, RULES.md R18/R19/R35/R37). Checked by PoPunkouterSoftware/docs/unite/tools/check_training.py world data/world.json.",
+  "app": "PoOlympicUnreal",
+  "creatures": [
+    "unitree_r1_a5",
+    "kim",
+    "grandma",
+    "zombie",
+    "matt"
+  ],
+  "gravity": [0.0, 0.0, -9.81],
+  "units": "SI (m, kg, s, rad)",
+  "mujoco_version": "4.1.0",
+  "timestep": 0.005,
+  "decimation": 4,
+  "control_dt": 0.02,
+  "floor_friction": [0.6, 1.0],
+  "contact": {
+    "friction": [0.8, 0.005, 0.0001],
+    "solref": [0.02, 1.0],
+    "solimp": [0.9, 0.95, 0.001, 0.5, 2.0],
+    "priority": 0,
+    "condim": 3,
+    "cone": "pyramidal"
+  },
+  "condim": 3,
+  "terrain_rough_max_m": 0.03,
+  "terrain_slope_max_deg": 8.0,
+  "action_latency_ms": 20.0,
+  "notes": "All 11 playable stadium events run inside real-Earth portable bounds (E14 Alpine Ramp calibrated to 8.0 deg for universal portable brains)."
+}

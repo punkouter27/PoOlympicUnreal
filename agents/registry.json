@@ -1,0 +1,86 @@
+{
+  "schema": "unite-policy-registry/1",
+  "app": "PoOlympicUnreal",
+  "contract_version": 3,
+  "policies": [
+    {
+      "name": "r1_walk_v3_poolympic",
+      "creature": "unitree_r1_a5",
+      "path": "data/brains/unitree_r1_a5/policy.onnx",
+      "tier": "release",
+      "portable": false,
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "baa53c0e2ab34bc8",
+      "policy_sha256": "353b80d9ac50d66e333d5ccfed46c18f371fba7f544420e27bda80f490f007db",
+      "status": "conforming",
+      "source_run": "PoPunkouterSoftware\\docs\\unite\\behaviour_runs\\r1_walk_v3_poolympic"
+    },
+    {
+      "name": "r1_stand_v3_portable",
+      "creature": "unitree_r1_a5",
+      "path": "data/brains/unitree_r1_a5_stand/policy.onnx",
+      "tier": "release",
+      "portable": false,
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "baa53c0e2ab34bc8",
+      "policy_sha256": "95c9cad486d7735a256ba7f411311fc50462587b4f07465e0513414f2342566b",
+      "status": "conforming",
+      "source_run": "PoPunkouterSoftware/docs/unite/behaviour_runs/r1_stand_v3_portable"
+    },
+    {
+      "name": "kim_walk_smoke_poolympic",
+      "creature": "kim",
+      "path": "data/brains/kim/policy.onnx",
+      "tier": "smoke",
+      "portable": false,
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "baa53c0e2ab34bc8",
+      "policy_sha256": "9047e480467af9112904bbf1db5c27190000fb940b0002c8d94869bbe1c37a7a",
+      "status": "conforming",
+      "source_run": "PoPunkouterSoftware\\docs\\unite\\behaviour_runs\\kim_walk_smoke_poolympic"
+    },
+    {
+      "name": "grandma_walk_smoke_poolympic",
+      "creature": "grandma",
+      "path": "data/brains/grandma/policy.onnx",
+      "tier": "smoke",
+      "portable": false,
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "baa53c0e2ab34bc8",
+      "policy_sha256": "933a1763ea2d619ab5d0208c7c0cc3cfdca5624c9552ee22636a82e3117234be",
+      "status": "conforming",
+      "source_run": "PoPunkouterSoftware\\docs\\unite\\behaviour_runs\\grandma_walk_smoke_poolympic"
+    },
+    {
+      "name": "zombie_walk_smoke_poolympic",
+      "creature": "zombie",
+      "path": "data/brains/zombie/policy.onnx",
+      "tier": "smoke",
+      "portable": false,
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "baa53c0e2ab34bc8",
+      "policy_sha256": "2ee608c8700e7c897cf55225c3a246014dbc73698940fbd7d54998053df779f9",
+      "status": "conforming",
+      "source_run": "PoPunkouterSoftware\\docs\\unite\\behaviour_runs\\zombie_walk_smoke_poolympic"
+    },
+    {
+      "name": "matt_walk_smoke_poolympic",
+      "creature": "matt",
+      "path": "data/brains/matt/policy.onnx",
+      "tier": "smoke",
+      "portable": false,
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "baa53c0e2ab34bc8",
+      "policy_sha256": "ed44bf922c606fc07a8671ca425afe56283f506d660289fe353e7aa59ffde2ac",
+      "status": "conforming",
+      "source_run": "PoPunkouterSoftware\\docs\\unite\\behaviour_runs\\matt_walk_smoke_poolympic"
+    }
+  ],
+  "notes": "All 5 athletes trained centrally via PoPunkouterSoftware/docs/unite/tools/unite_train.py and verified with verify_policy.py --check --write --require-card."
+}

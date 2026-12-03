@@ -1,0 +1,28 @@
+name: PoOlympicUnreal CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync
+      - name: Lint with ruff
+        run: uv run ruff check .
+      - name: Build static Web Showcase
+        run: uv run python web/build.py
+      - name: Run pytest suite (lock-only CI per UNITE R26)
+        run: uv run pytest -q
+      - name: Upload Web Showcase dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: poolympic-web-dist
+          path: web/dist
