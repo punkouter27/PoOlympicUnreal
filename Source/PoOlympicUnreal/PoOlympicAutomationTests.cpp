@@ -4,6 +4,7 @@
 #include "UniteHumanoidActor.h"
 #include "OlympicCompetitionSubsystem.h"
 #include "OlympicAudioSubsystem.h"
+#include "OlympicHeatDirector.h"
 #include "Engine/GameInstance.h"
 #include "Misc/Paths.h"
 
@@ -173,6 +174,45 @@ bool FPoOlympicCompetitionRulesTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Voices manifest loads"), Audio->LoadVoiceManifest(Manifest));
 	TestNotNull(TEXT("Unitree R1 voice profile present"), Audio->GetVoiceProfile(EUniteCreatureId::UnitreeR1A5));
 	Sub->ResetSave();
+	return true;
+}
+
+// Slice 6: Broadcast Camera Director & Instant Replay interpolation
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FPoOlympicHeatDirectorAndReplayTest,
+	"PoOlympic.HeatDirectorAndReplay",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FPoOlympicHeatDirectorAndReplayTest::RunTest(const FString& Parameters)
+{
+	const FVector Focus(100.0, 0.0, 90.0);
+	for (EBroadcastCameraMode Mode : {
+		EBroadcastCameraMode::LeaderTrack,
+		EBroadcastCameraMode::WidePack,
+		EBroadcastCameraMode::TracksideHero,
+		EBroadcastCameraMode::OverheadTactical,
+		EBroadcastCameraMode::InstantReplay,
+		EBroadcastCameraMode::PodiumOrbit })
+	{
+		FVector Loc;
+		FRotator Rot;
+		AOlympicHeatDirector::ComputeBroadcastCameraPose(Mode, Focus, 2.5f, Loc, Rot);
+		TestTrue(TEXT("Broadcast camera location finite and offset from focus"), !Loc.ContainsNaN() && (Loc - Focus).Size() > 100.0);
+	}
+
+	// Verify zero-extrapolation interpolation & Instant Replay buffer on AUniteHumanoidActor
+	AUniteHumanoidActor* Actor = NewObject<AUniteHumanoidActor>(GetTransientPackage());
+	TArray<FTransform> F0 = { FTransform(FQuat::Identity, FVector(0.0, 0.0, 90.0)) };
+	TArray<FTransform> F1 = { FTransform(FQuat::Identity, FVector(100.0, 0.0, 90.0)) };
+	Actor->PushSimStepTransforms(0.00, F0);
+	Actor->PushSimStepTransforms(0.02, F1);
+	Actor->ApplyInterpolatedPose(0.5f);
+	TestTrue(TEXT("Mid-step interpolation = 50 cm"), FMath::IsNearlyEqual(Actor->GetCurrentInterpolatedTransforms()[0].GetLocation().X, 50.0, 1e-3));
+	Actor->ApplyInterpolatedPose(5.0f); // Must clamp to 1.0, never extrapolate (R32)
+	TestTrue(TEXT("Alpha > 1.0 clamped (no extrapolation)"), FMath::IsNearlyEqual(Actor->GetCurrentInterpolatedTransforms()[0].GetLocation().X, 100.0, 1e-3));
+	TestEqual(TEXT("Replay buffer recorded 2 frames"), Actor->GetRecordedReplayFrameCount(), 2);
+	Actor->SetReplayPlayback(true, 0.0f);
+	TestTrue(TEXT("Replay rewind returns to frame 0"), FMath::IsNearlyEqual(Actor->GetCurrentInterpolatedTransforms()[0].GetLocation().X, 0.0, 1e-3));
 	return true;
 }
 

@@ -4,7 +4,7 @@
   "contract_version": 3,
   "policies": [
     {
-      "name": "r1_walk_v3_poolympic",
+      "name": "r1_walk_v5_portable",
       "creature": "unitree_r1_a5",
       "path": "data/brains/unitree_r1_a5/policy.onnx",
       "tier": "release",
@@ -12,9 +12,9 @@
       "n_obs": 131,
       "n_action": 28,
       "interface_sha256_16": "baa53c0e2ab34bc8",
-      "policy_sha256": "353b80d9ac50d66e333d5ccfed46c18f371fba7f544420e27bda80f490f007db",
+      "policy_sha256": "5dc29a420f2b59a149b231b3e76ddd850784433b1c8100132deb5a7420fa3660",
       "status": "conforming",
-      "source_run": "PoPunkouterSoftware\\docs\\unite\\behaviour_runs\\r1_walk_v3_poolympic"
+      "source_run": "PoPunkouterSoftware/docs/unite/behaviour_runs/r1_walk_v5_portable"
     },
     {
       "name": "r1_stand_v3_portable",

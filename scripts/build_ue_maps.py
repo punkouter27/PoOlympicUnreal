@@ -1,7 +1,8 @@
-"""Unreal Engine 5.8 Editor Python script — builds all 11 Stadium Event Maps + MainMenu + Podium (Slice 6).
+"""Unreal Engine 5.8 Editor Python script — builds & populates all 13 Stadium Maps with
+SM_Stadium_UE5, AOlympicHeatDirector, Lumen lighting, Broadcast Camera, and 8 lane anchors (Slice 6).
 
 Run unattended via:
-    UnrealEditor-Cmd.exe PoOlympicUnreal.uproject -ExecutePythonScript=scripts/build_ue_maps.py -unattended -nop4 -nosplash
+    UnrealEditor-Cmd.exe PoOlympicUnreal.uproject -ExecutePythonScript=scripts/build_ue_maps.py -unattended -nop4 -nosplash -NullRHI
 """
 
 from __future__ import annotations
@@ -29,7 +30,6 @@ PLAYABLE = [
 
 
 def _mj_to_ue_loc(pos_mj: list[float]) -> unreal.Vector:
-    # Single R32 conversion: x*100, -y*100, z*100
     return unreal.Vector(pos_mj[0] * 100.0, -pos_mj[1] * 100.0, pos_mj[2] * 100.0)
 
 
@@ -37,7 +37,7 @@ def _setup_broadcast_lighting():
     sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     sun = sub.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 5000), unreal.Rotator(-38, -25, 0))
     sun.set_actor_label("Stadium_SunLight")
-    sun.light_component.set_intensity(8.0)
+    sun.light_component.set_intensity(8.5)
 
     sky = sub.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 5200))
     sky.set_actor_label("Stadium_SkyLight")
@@ -50,13 +50,49 @@ def _setup_broadcast_lighting():
     fog.set_actor_label("Stadium_AtmosphereFog")
 
 
-def _build_map(package_path: str, event_num: int | None = None):
+def _place_stadium_mesh():
+    # Find imported stadium static mesh(es) under /Game/Environments/Stadium (render-only, R16)
+    sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    asset_reg = unreal.AssetRegistryHelpers.get_asset_registry()
+    assets = asset_reg.get_assets_by_path("/Game/Environments/Stadium", recursive=True)
+    placed = 0
+    for ad in assets:
+        if ad.asset_class_path.asset_name == "StaticMesh":
+            mesh = ad.get_asset()
+            if mesh:
+                actor = sub.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(0, 0, 0))
+                actor.set_actor_label(f"StadiumMesh_{placed:02d}")
+                smc = actor.static_mesh_component
+                smc.set_static_mesh(mesh)
+                smc.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+                placed += 1
+                if placed >= 12:
+                    break
+    return placed
+
+
+def _place_director(event_num: int | None, *, is_menu: bool = False, is_podium: bool = False):
+    sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    director_cls = unreal.load_class(None, "/Script/PoOlympicUnreal.OlympicHeatDirector")
+    if not director_cls:
+        unreal.log_warning("[PoOlympicUnreal] OlympicHeatDirector class not found")
+        return
+    actor = sub.spawn_actor_from_class(director_cls, unreal.Vector(0, 0, 0))
+    actor.set_actor_label("OlympicHeatDirector")
+    actor.set_editor_property("event_number", int(event_num or 1))
+    actor.set_editor_property("b_is_main_menu_map", bool(is_menu))
+    actor.set_editor_property("b_is_podium_map", bool(is_podium))
+
+
+def _build_map(package_path: str, event_num: int | None = None, *, is_menu: bool = False, is_podium: bool = False):
     lvl = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     lvl.new_level(package_path)
     _setup_broadcast_lighting()
+    meshes_placed = _place_stadium_mesh()
+    _place_director(event_num, is_menu=is_menu, is_podium=is_podium)
 
     sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-    cam = sub.spawn_actor_from_class(unreal.CameraActor, unreal.Vector(-900, 0, 380), unreal.Rotator(-18, 0, 0))
+    cam = sub.spawn_actor_from_class(unreal.CameraActor, unreal.Vector(-900, -400, 420), unreal.Rotator(-18, 20, 0))
     cam.set_actor_label("BroadcastCamera_Main")
 
     if event_num is not None:
@@ -69,15 +105,15 @@ def _build_map(package_path: str, event_num: int | None = None):
             actor.set_actor_label(f"Anchor_E{event_num:02d}_L{idx}")
 
     lvl.save_current_level()
-    unreal.log(f"[PoOlympicUnreal] Built map {package_path}")
+    unreal.log(f"[PoOlympicUnreal] Populated map {package_path} (stadium_meshes={meshes_placed})")
 
 
 def main():
-    _build_map("/Game/Maps/L_MainMenu", None)
-    _build_map("/Game/Maps/L_Podium", None)
+    _build_map("/Game/Maps/L_MainMenu", None, is_menu=True)
+    _build_map("/Game/Maps/L_Podium", None, is_podium=True)
     for ev_num, map_name in PLAYABLE:
         _build_map(f"/Game/Maps/{map_name}", ev_num)
-    unreal.log(f"[PoOlympicUnreal] Built all {len(PLAYABLE) + 2} maps successfully.")
+    unreal.log(f"[PoOlympicUnreal] Populated all {len(PLAYABLE) + 2} maps successfully.")
 
 
 if __name__ == "__main__":

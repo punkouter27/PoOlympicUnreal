@@ -3,45 +3,200 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PoOlympicUnreal — Stadium Viewer & Instant Replay</title>
+  <title>PoOlympicUnreal — 3D UNITE Stadium Viewer & Instant Replay</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <div class="brand">Po<span>Olympic</span>Unreal · <span id="event-title">Stadium Viewer</span></div>
+    <div class="brand">Po<span>Olympic</span>Unreal · <span id="event-title">3D Stadium Viewer</span></div>
     <nav>
       <a href="index.html">Menu</a>
-      <button id="btn-replay">Instant Replay</button>
+      <button id="btn-cam">Camera [C]</button>
+      <button id="btn-replay">Instant Replay [R]</button>
       <a href="diag.html">/diag</a>
     </nav>
   </header>
 
   <main>
     <section class="card">
-      <canvas id="stage" width="1200" height="440"></canvas>
+      <div id="viewport3d" style="width:100%;height:460px;border-radius:10px;overflow:hidden;border:1px solid var(--border);position:relative;background:#0b1220;"></div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px;">
-        <span id="hud-line" class="chip ok">MuJoCo 4.1.0 · 50 Hz · Real Earth</span>
-        <span id="standings-line" class="muted">Loading replay trajectory...</span>
+        <span id="hud-line" class="chip ok">MuJoCo 4.1.0 · 50 Hz · UNITE v3.1 skin.glb 3D</span>
+        <span id="standings-line" class="muted">Loading MuJoCo 4.1.0 replay trajectory...</span>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>Press R for Instant Replay · Purely Virtual Simulation</span>
+    <span>Drag to orbit · Press C to cycle broadcast cameras · Press R for Instant Replay · Purely Virtual</span>
     <span>UNITE v3.1 (interface baa53c0e2ab34bc8)</span>
   </footer>
 
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
   <script type="module">
-    const canvas = document.getElementById('stage');
-    const ctx = canvas.getContext('2d');
-    const COLORS = { unitree_r1_a5: '#38bdf8', matt: '#f5c542', zombie: '#4ade80', grandma: '#f472b6', kim: '#c084fc', BYE: '#475569' };
+    const host = document.getElementById('viewport3d');
+    const COLORS = { unitree_r1_a5: 0x38bdf8, matt: 0xf5c542, zombie: 0x4ade80, grandma: 0xf472b6, kim: 0xc084fc };
+    const params = new URLSearchParams(window.location.search);
+    const evNum = parseInt(params.get('event') || '1', 10);
 
-    async function run() {
-      let replay = null;
-      try {
-        replay = await fetch('data/replays/e01_showcase.ref.json').then(r => r.ok ? r.json() : null);
-      } catch {}
+    async function loadReplay() {
+      const padded = String(evNum).padStart(2, '0');
+      for (const url of [`data/replays/e${padded}_showcase.ref.json`, 'data/replays/e01_showcase.ref.json']) {
+        try {
+          const r = await fetch(url);
+          if (r.ok) return await r.json();
+        } catch {}
+      }
+      return null;
+    }
 
+    async function start3D(replay) {
+      const THREE = await import('three');
+      const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+      const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0d172a);
+      scene.fog = new THREE.Fog(0x0d172a, 16, 60);
+
+      const camera = new THREE.PerspectiveCamera(48, host.clientWidth / host.clientHeight, 0.1, 120);
+      camera.position.set(5.5, 4.2, 7.5);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(host.clientWidth, host.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      host.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.set(0, 0.85, 0);
+      controls.enableDamping = true;
+
+      // Broadcast stadium lighting
+      scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x2a1d1d, 0.9));
+      const sun = new THREE.DirectionalLight(0xfff4dd, 2.2);
+      sun.position.set(8, 16, 10);
+      sun.castShadow = true;
+      scene.add(sun);
+
+      // Olympic crimson 8-lane track + lane stripes + 3-tier medal podium
+      const track = new THREE.Mesh(
+        new THREE.BoxGeometry(26, 0.12, 11),
+        new THREE.MeshStandardMaterial({ color: 0x7c201b, roughness: 0.65 })
+      );
+      track.position.y = -0.06;
+      track.receiveShadow = true;
+      scene.add(track);
+
+      for (let i = 0; i <= 8; i++) {
+        const stripe = new THREE.Mesh(
+          new THREE.BoxGeometry(26, 0.01, 0.05),
+          new THREE.MeshBasicMaterial({ color: 0xf8fafc })
+        );
+        stripe.position.set(0, 0.006, (i - 4) * 1.15);
+        scene.add(stripe);
+      }
+
+      // 3-tier Olympic Podium in background
+      [[0, 0.45, -7.2, 0xf5c542], [-1.3, 0.30, -7.2, 0xcbd5e1], [1.3, 0.20, -7.2, 0xb45309]].forEach(([x, h, z, c]) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1.1, h, 1.0), new THREE.MeshStandardMaterial({ color: c, metalness: 0.7, roughness: 0.25 }));
+        m.position.set(x, h * 0.5, z);
+        scene.add(m);
+      });
+
+      // Load UNITE R47 skin.glb per active lane
+      const loader = new GLTFLoader();
+      const laneActors = [];
+      const lanes = (replay && replay.lanes) ? replay.lanes : [];
+      for (let i = 0; i < lanes.length; i++) {
+        const lane = lanes[i];
+        if (!lane || !lane.frames || !lane.frames.length) { laneActors.push(null); continue; }
+        const group = new THREE.Group();
+        const laneZ = (i - 3.5) * 1.15;
+        group.position.set(0, 0, laneZ);
+        scene.add(group);
+
+        let rootMesh = null;
+        try {
+          const gltf = await loader.loadAsync(`creatures/${lane.creature}/skin.glb`);
+          rootMesh = gltf.scene;
+          rootMesh.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+          group.add(rootMesh);
+        } catch {
+          // Clean fallback capsule if skin.glb missing
+          const cap = new THREE.Mesh(
+            new THREE.CapsuleGeometry(0.18, 1.1, 8, 16),
+            new THREE.MeshStandardMaterial({ color: COLORS[lane.creature] || 0xffffff, roughness: 0.4 })
+          );
+          cap.position.y = 0.85;
+          group.add(cap);
+          rootMesh = cap;
+        }
+        laneActors.push({ group, rootMesh, laneZ, lane });
+      }
+
+      const CAM_PRESETS = [
+        { name: 'Broadcast Wide', pos: [6.0, 4.2, 7.8], target: [0, 0.9, 0] },
+        { name: 'R1 Hero Close-Up', pos: [2.4, 1.5, -2.0], target: [0, 0.85, -4.0] },
+        { name: 'Overhead Tactical', pos: [0.0, 12.5, 0.5], target: [0, 0.5, 0] },
+        { name: 'Finish Trackside', pos: [8.0, 1.4, 1.8], target: [0, 0.9, 0] }
+      ];
+      let camIdx = 0;
+      const applyCam = () => {
+        const p = CAM_PRESETS[camIdx % CAM_PRESETS.length];
+        camera.position.set(...p.pos);
+        controls.target.set(...p.target);
+        document.getElementById('hud-line').textContent = `MuJoCo 4.1.0 · 50 Hz · UNITE skin.glb 3D · Cam: ${p.name}`;
+      };
+      document.getElementById('btn-cam').onclick = () => { camIdx++; applyCam(); };
+
+      let frameIdx = 0;
+      let slowMo = false;
+      const triggerReplay = () => { frameIdx = 0; slowMo = true; };
+      document.getElementById('btn-replay').onclick = triggerReplay;
+      window.addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 'r') triggerReplay();
+        if (e.key.toLowerCase() === 'c') { camIdx++; applyCam(); }
+      });
+      window.addEventListener('resize', () => {
+        camera.aspect = host.clientWidth / host.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(host.clientWidth, host.clientHeight);
+      });
+
+      let tickAccum = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        tickAccum += slowMo ? 0.35 : 0.7;
+        if (tickAccum >= 1) {
+          tickAccum = 0;
+          frameIdx++;
+        }
+        for (const a of laneActors) {
+          if (!a) continue;
+          const frames = a.lane.frames;
+          const f = frames[frameIdx % frames.length];
+          if (f && f.xpos && f.xpos[0]) {
+            // MuJoCo (x fwd, y left, z up) -> Three.js (x right, y up, z out)
+            const [mx, my, mz] = f.xpos[0];
+            a.group.position.set(mx, Math.max(0, mz - 0.75), a.laneZ - my);
+          }
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    async function init() {
+      const replay = await loadReplay();
       if (replay) {
         document.getElementById('event-title').textContent = `E${String(replay.event_number).padStart(2,'0')} ${replay.event_name}`;
         document.getElementById('standings-line').textContent = replay.standings
@@ -50,44 +205,13 @@
           .map(s => `${s.place}. ${s.label} (${s.creature_id}) ${s.points}pts`)
           .join(' · ');
       }
-
-      let frameIdx = 0;
-      document.getElementById('btn-replay').onclick = () => { frameIdx = 0; };
-      window.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r') frameIdx = 0; });
-
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        // Stadium floor & 8 lane stripes
-        ctx.fillStyle = '#5c1818';
-        ctx.fillRect(0, 260, canvas.width, 180);
-        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-        for (let i = 0; i < 8; i++) {
-          const y = 275 + i * 20;
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-        }
-        // Render MuJoCo body points per lane from real trajectory
-        if (replay && replay.lanes) {
-          replay.lanes.forEach((lane, lIdx) => {
-            if (!lane || !lane.frames || !lane.frames.length) return;
-            const f = lane.frames[frameIdx % lane.frames.length];
-            const col = COLORS[lane.creature] || '#ffffff';
-            ctx.fillStyle = col;
-            const baseY = 285 + lIdx * 18;
-            f.xpos.forEach((p, bIdx) => {
-              const x = 180 + lIdx * 110 + p[0] * 140;
-              const y = baseY - p[2] * 140;
-              ctx.beginPath();
-              ctx.arc(x, y, bIdx === 0 ? 7 : 4, 0, Math.PI * 2);
-              ctx.fill();
-            });
-          });
-          frameIdx++;
-        }
-        requestAnimationFrame(draw);
+      try {
+        await start3D(replay);
+      } catch (err) {
+        host.innerHTML = `<div style="padding:24px;color:#fbbf24;">3D viewer unavailable offline (${err.message}); MuJoCo replay loaded with ${(replay?.lanes || []).length} lanes.</div>`;
       }
-      draw();
     }
-    run();
+    init();
   </script>
 </body>
 </html>

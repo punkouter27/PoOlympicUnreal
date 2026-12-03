@@ -1,4 +1,4 @@
-"""Build static PoOlympicUnreal web showcase into web/dist/ (Slice 7)."""
+"""Build static PoOlympicUnreal web showcase into web/dist/ (Slice 7 + 3D skin.glb viewer)."""
 
 from __future__ import annotations
 
@@ -9,13 +9,17 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+UNITE_CREATURES = ROOT.parent / "PoPunkouterSoftware" / "docs" / "unite" / "creatures"
 WEB = ROOT / "web"
 DIST = WEB / "dist"
+CREATURES = ("unitree_r1_a5", "matt", "zombie", "grandma", "kim")
 
 
 def _git_short_sha() -> str:
     try:
-        out = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
+        out = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+        )
         return out.strip()
     except (OSError, subprocess.SubprocessError):
         return "uncommitted"
@@ -46,15 +50,26 @@ def build() -> Path:
     for js_file in (ROOT / "unite").glob("*.gen.js"):
         shutil.copy2(js_file, unite_out / js_file.name)
 
+    # Bundle UNITE R47 skin.glb into git-ignored web/dist/creatures/<id>/skin.glb (never copied into repo source per R27)
+    skins_bundled = 0
+    for cid in CREATURES:
+        skin = UNITE_CREATURES / cid / "skin.glb"
+        if skin.is_file():
+            dst = DIST / "creatures" / cid
+            dst.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(skin, dst / "skin.glb")
+            skins_bundled += 1
+
     ver = {
         "app": "PoOlympicUnreal",
         "version": datetime.now(UTC).strftime("%y%m%d"),
         "commit": _git_short_sha(),
         "unite_contract_version": 3,
         "mujoco": "4.1.0",
+        "skins_bundled": skins_bundled,
     }
     (DIST / "version.json").write_text(json.dumps(ver, indent=2) + "\n", encoding="utf-8")
-    print(f"WEB_BUILD_OK: {DIST} (version={ver['version']}, commit={ver['commit']})")
+    print(f"WEB_BUILD_OK: {DIST} (version={ver['version']}, commit={ver['commit']}, skins={skins_bundled})")
     return DIST
 
 
