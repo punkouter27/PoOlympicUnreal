@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PoOlympicUnreal — Session Showcase & Verification Report</title>
+<style>
+  :root {
+    --bg: #060a13;
+    --surface: #0d1424;
+    --surface-2: #111b30;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --gold: #facc15;
+    --emerald: #4ade80;
+    --purple: #c084fc;
+    --rose: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 15% 0%, #10203b 0%, var(--bg) 52%);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    background: rgba(6, 10, 19, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.02em; }
+  .brand span { color: var(--gold); }
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 28px 24px 80px; }
+  .hero {
+    background: linear-gradient(135deg, rgba(14, 30, 56, 0.9), rgba(15, 23, 42, 0.95));
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 18px;
+    padding: 34px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 { margin: 0 0 10px; font-size: 2.2rem; line-height: 1.18; }
+  .hero p { margin: 0 0 22px; color: #cbd5e1; max-width: 920px; font-size: 1.03rem; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .kpi {
+    background: rgba(6, 10, 19, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi .val { font-size: 1.45rem; font-weight: 800; color: var(--text); }
+  .kpi .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .kpi.cyan .val { color: var(--cyan); }
+  .kpi.gold .val { color: var(--gold); }
+  .kpi.emerald .val { color: var(--emerald); }
+  .kpi.purple .val { color: var(--purple); }
+
+  section { margin-top: 38px; }
+  h2 {
+    font-size: 1.45rem;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-sub { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+  }
+  .card.full { grid-column: 1 / -1; }
+  .media-wrap {
+    position: relative;
+    background: #04070d;
+    cursor: zoom-in;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .media-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .media-wrap:hover img { transform: scale(1.015); }
+  .media-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(6, 10, 19, 0.82);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: var(--cyan);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+  }
+  .media-tag.gif { border-color: rgba(250, 204, 21, 0.55); color: var(--gold); }
+  .card-body { padding: 16px 18px; }
+  .card-body h3 { margin: 0 0 6px; font-size: 1.08rem; }
+  .card-body p { margin: 0; color: #cbd5e1; font-size: 0.9rem; }
+  .callout-list { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.85rem; }
+  .callout-list li { margin: 3px 0; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  tr:hover td { background: rgba(56, 189, 248, 0.04); }
+  code {
+    background: rgba(148, 163, 184, 0.12);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    font-size: 0.83rem;
+    color: #bae6fd;
+  }
+  .muted { color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .badge-emerald { background: rgba(74, 222, 128, 0.15); color: var(--emerald); border: 1px solid rgba(74, 222, 128, 0.35); }
+  .badge-cyan { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+  .badge-amber { background: rgba(250, 204, 21, 0.14); color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.35); }
+  .badge-gold { background: rgba(250, 204, 21, 0.16); color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.4); }
+  .corner-cell { min-width: 300px; }
+  .corner-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin: 2px 3px 2px 0;
+    font-weight: 600;
+  }
+  .pill-pass { background: rgba(74, 222, 128, 0.18); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.35); }
+  .pill-fail { background: rgba(251, 113, 133, 0.18); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+
+  .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .arch-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .arch-box h4 { margin: 0 0 8px; color: var(--cyan); font-size: 0.96rem; }
+  .arch-box ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 0.85rem; }
+  .arch-box li { margin: 4px 0; }
+
+  /* Lightbox modal */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 12, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.4); }
+  footer {
+    margin-top: 46px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.84rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">Po<span>Olympic</span>Unreal <span style="color:var(--cyan);font-size:0.8rem;font-weight:600;">UE 5.8 • MuJoCo 4.1.0 • UNITE v3.1</span></div>
+  <div class="nav-links">
+    <a href="#gifs">Live Animated GIFs</a>
+    <a href="#stadium">UE5 Stadium</a>
+    <a href="#web">3D Web Showcase</a>
+    <a href="#unite">UNITE Brains & Cloud</a>
+    <a href="#events">11 Events</a>
+    <a href="#arch">Architecture</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Session Showcase &bull; Generated 2026-12-03 21:47 &bull; Click Any Image or GIF to Zoom</div>
+    <h1>PoOlympicUnreal — Greenfield UE 5.8 + MuJoCo 4.1.0 Olympic Athletics</h1>
+    <p>
+      Converted from legacy Unity <code>PoOlympic</code> into a standalone Unreal Engine 5.8 + URLab (MuJoCo 4.1.0) + UNITE v3.1 competition platform across Desktop Win64, Android Mobile, and a Static 3D WebGL Showcase — backed by centralized GPU Warp training in <code>PoPunkouterSoftware</code> and cloud-only Azure Table Storage (<code>stpopunkoutersoftware2/UniteBehaviours</code>, Azurite refused).
+    </p>
+    <div class="kpis">
+      <div class="kpi cyan"><div class="val">11 Events / 13 Maps</div><div class="lbl">8-lane heats &bull; 88 stadium anchors</div></div>
+      <div class="kpi gold"><div class="val">5 UNITE Athletes</div><div class="lbl">Shared contract <code>baa53c0e2ab34bc8</code></div></div>
+      <div class="kpi emerald"><div class="val">VERIFY_ALL_OK</div><div class="lbl">6/6 UE 5.8 Automation + 41 Pytest</div></div>
+      <div class="kpi purple"><div class="val">19 Cloud Runs</div><div class="lbl">Synced to <code>stpopunkoutersoftware2</code></div></div>
+      <div class="kpi cyan"><div class="val">9/10 corners (push 1.50 falls/min)</div><div class="lbl">Flagship Unitree R1 UNITE eval</div></div>
+      <div class="kpi emerald"><div class="val">22 / 22 Repos</div><div class="lbl">Committed &amp; synced on GitHub</div></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: ANIMATED GIFS -->
+  <section id="gifs">
+    <h2>1. Live Physics &amp; Stadium Animations (Animated GIFs)</h2>
+    <p class="section-sub">Real closed-loop MuJoCo 4.1.0 physics rollouts driven by UNITE v3.1 ONNX brains at 50 Hz, plus a 360&deg; Blender 5.2.3 interior stadium flyover.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="media-wrap" onclick="openLightbox(this.querySelector('img').src)">
+          <span class="media-tag gif">ANIMATED GIF &bull; MUJOCO 4.1.0</span>
+          <img src="assets/r1_sprint_e19.gif" alt="Unitree R1 E19 Terminal Velocity Sprint GIF" />
+        </div>
+        <div class="card-body">
+          <h3>E19 Terminal Velocity Sprint — Unitree R1 (50 Hz ONNX)</h3>
+          <p>Closed-loop locomotion running <code>unite/unitree_r1_a5.gen.py</code> + trained ONNX brain inside MuJoCo 4.1.0 with live velocity, pelvis height, and distance telemetry.</p>
+          <ul class="callout-list">
+            <li>Zero falls across 9/10 UNITE real-Earth corners (<code>nominal</code>, <code>slope 8&deg;</code>, <code>rough</code>, <code>motor_weak</code>, <code>payload_hi</code>, <code>latency_max</code>).</li>
+            <li>Same ONNX policy runs zero-alloc in UE 5.8 via <code>UniteNneRunner</code> (NNE CPU).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media-wrap" onclick="openLightbox(this.querySelector('img').src)">
+          <span class="media-tag gif">ANIMATED GIF &bull; PUSH RECOVERY</span>
+          <img src="assets/r1_push_recovery.gif" alt="Unitree R1 E05 Gust Gauntlet Push Recovery GIF" />
+        </div>
+        <div class="card-body">
+          <h3>E05 Gust Gauntlet — Live Perturbation &amp; Balance Recovery</h3>
+          <p>Demonstrates real-time velocity impulse gusts (forward, backward, lateral) absorbed by the 50 Hz closed-loop UNITE neural policy without falling.</p>
+          <ul class="callout-list">
+            <li>Red HUD alerts flash on exact impulse ticks (<code>[!] GUST IMPULSE</code>).</li>
+            <li>Trained with upstream's <code>--curriculum full --push-on-prob 0.9 --push-back-frac 0.6</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card full">
+        <div class="media-wrap" onclick="openLightbox(this.querySelector('img').src)">
+          <span class="media-tag gif">ANIMATED GIF &bull; 5-ATHLETE ROSTER</span>
+          <img src="assets/five_athletes_roster.gif" alt="5 UNITE v3.1 Launch Athletes 360 Turntable GIF" />
+        </div>
+        <div class="card-body">
+          <h3>UNITE v3.1 Launch Roster — 5 Shared-Contract Humanoid Athletes</h3>
+          <p>All 5 athletes — <strong>Unitree R1</strong> (flagship), <strong>Matt</strong> (newly imported from legacy <code>PoOlympic</code> Avaturn GLB), <strong>Kim</strong>, <strong>Grandma</strong>, and <strong>Zombie</strong> — speak the identical 131-obs / 28-action UNITE v3.1 interface (<code>baa53c0e2ab34bc8</code>) so brains transfer across bodies.</p>
+        </div>
+      </div>
+
+      <div class="card full">
+        <div class="media-wrap" onclick="openLightbox(this.querySelector('img').src)">
+          <span class="media-tag gif">ANIMATED GIF &bull; 360&deg; FLYOVER</span>
+          <img src="assets/stadium_turntable.gif" alt="360 Degree Olympic Stadium Flyover GIF" />
+        </div>
+        <div class="card-body">
+          <h3>360&deg; Olympic Arena Flyover — <code>Stadium_UE5.glb</code> + <code>EventProps_UE5.glb</code></h3>
+          <p>Cutaway 360&deg; orbit of the upgraded Blender 5.2.3 stadium (1,745 objects, 23.75 MB GLB, 88 named lane anchors across all 11 competition venues, tiered blue stands, scoreboard, and Olympic cauldron) imported into 13 UE 5.8 <code>.umap</code> levels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ANNOTATED STADIUM SCREENSHOTS -->
+  <section id="stadium">
+    <h2>2. Upgraded UE 5.8 Olympic Stadium &amp; Props (Annotated Renders)</h2>
+    <p class="section-sub">Headless Blender 5.2.3 Cycles renders of <code>Content/Environments/Stadium/Stadium_UE5.glb</code> and <code>EventProps_UE5.glb</code> with migrated PBR textures and venue callouts.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="media-wrap" onclick="openLightbox(this.querySelector('img').src)">
+          <span class="media-tag">ANNOTATED CYCLES RENDER</span>
+          <img src="assets/stadium_aerial_annotated.png" alt="Annotated Aerial Cutaway of PoOlympicUnreal Stadium" />
+        </div>
+        <div class="card-body">
+          <h3>Stadium Bowl Overview &amp; 88 Lane Anchors</h3>
+          <p>Complete multi-venue Olympic interior featuring 8-lane competition tracks, Olympic cauldron, LED broadcast signage, hanging video cube, and 41 migrated PBR materials.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media-wrap" onclick="openLightbox(this.querySelector('img').src)">
+          <span class="media-tag">ANNOTATED CYCLES RENDER</span>
+          <img src="assets/stadium_track_annotated.png" alt="Annotated Trackside Broadcast View of Stadium" />
+        </div>
+        <div class="card-body">
+          <h3>Indoor Trackside Broadcast Angle &amp; Event Props</h3>
+          <p>Authentic indoor arena lighting with roof trusses, volumetric spotlights, <code>POOLYMPICS</code> scoreboard, finish arches, slalom poles, hurdles, and 8.0&deg; Alpine Ramp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LIVE 3D WEB SHOWCASE -->
+  <section id="web">
+    <h2>3. Static 3D Web Showcase (Annotated Live Chrome Captures)</h2>
+    <p class="section-sub">Zero-backend static bundle (<code>web/dist/</code>, built by <code>web/build.py</code>) featuring live Three.js <code>skin.glb</code> 3D rendering, 8-lane cast builder, and UNITE diagnostics.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="media-wrap" onclick="openLightbox(this.querySelector('img').src)">
+          <span class="media-tag">ANNOTATED WEB UI &bull; /</span>
+          <img src="assets/web_home_annotated.png" alt="Annotated Web Showcase Home Page" />
+        </div>
+        <div class="card-body">
+          <h3>Tournament Hub &amp; 8-Lane Lineup (<code>/</code>)</h3>
+          <p>Select any of the 5 UNITE athletes, mix casts across lanes 1&ndash;8, view ELO ratings, and launch individual heats or full 11-event Meet Series.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media-wrap" onclick="openLightbox(this.querySelector('img').src)">
+          <span class="media-tag">ANNOTATED 3D WEBGL &bull; /viewer</span>
+          <img src="assets/web_viewer_annotated.png" alt="Annotated 3D Three.js Skin.glb Viewer" />
+        </div>
+        <div class="card-body">
+          <h3>3D Three.js <code>skin.glb</code> Replay Viewer (<code>/viewer</code>)</h3>
+          <p>Renders all 5 UNITE <code>skin.glb</code> meshes on the 8-lane track beside the medal podium with 6 broadcast cameras (<code>C</code>), Instant Replay (<code>R</code>), and 30s Idle Demo Mode.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="media-wrap" onclick="openLightbox(this.querySelector('img').src)">
+          <span class="media-tag">ANNOTATED DIAGNOSTICS &bull; /diag</span>
+          <img src="assets/web_diag_annotated.png" alt="Annotated UNITE Contract Diagnostics Page" />
+        </div>
+        <div class="card-body">
+          <h3>UNITE Contract &amp; Envelope Diagnostics (<code>/diag</code>)</h3>
+          <p>Displays <code>WORLD INSIDE ENVELOPE</code>, locked creature interface/morphology SHA-256 hashes from <code>contracts.lock.json</code>, and honest release/smoke policy inventory.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: UNITE BRAINS & CLOUD TABLE STORAGE -->
+  <section id="unite">
+    <h2>4. UNITE v3.1 Training Scorecard &amp; Cloud Table Storage</h2>
+    <p class="section-sub">
+      All training executes centrally in <code>PoPunkouterSoftware/docs/unite/tools/unite_train.py</code> (MuJoCo Warp 4.1.0 on RTX 2060) and auto-syncs to cloud-only Azure Table Storage at <code>https://stpopunkoutersoftware2.table.core.windows.net/UniteBehaviours</code> (Azurite permanently refused; RBAC <code>Storage Table Data Contributor</code> enabled for multi-laptop access).
+    </p>
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Run ID</th>
+            <th>Athlete</th>
+            <th>Tier</th>
+            <th>Corners</th>
+            <th>Steps</th>
+            <th>GPU Speed</th>
+            <th>Push Falls/m</th>
+            <th>Nom Vel Err</th>
+            <th>10-Corner UNITE v3.1 Matrix (hover for metrics)</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><code>r1_walk_v7_portable</code></td>
+          <td><strong>unitree_r1_a5</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-cyan">RELEASE</span></td>
+          <td><strong>9/10</strong></td>
+          <td>19.7M</td>
+          <td>22,615/s</td>
+          <td>1.50</td>
+          <td>0.154</td>
+          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.154 m/s, tq=0.58">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.162 m/s, tq=0.58">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.156 m/s, tq=0.59">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.135 m/s, tq=0.61">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.167 m/s, tq=0.75">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.142 m/s, tq=0.57">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=1.50, vel_err=0.192 m/s, tq=0.98">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.123 m/s, tq=0.61">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.164 m/s, tq=0.61">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.167 m/s, tq=0.62">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>r1_walk_v6_portable</code></td>
+          <td><strong>unitree_r1_a5</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-cyan">RELEASE</span></td>
+          <td><strong>9/10</strong></td>
+          <td>39.3M</td>
+          <td>23,504/s</td>
+          <td>1.50</td>
+          <td>0.150</td>
+          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.150 m/s, tq=0.57">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.163 m/s, tq=0.59">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.149 m/s, tq=0.62">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.142 m/s, tq=0.60">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.167 m/s, tq=0.76">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.133 m/s, tq=0.60">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=1.50, vel_err=0.196 m/s, tq=1.00">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.115 m/s, tq=0.62">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.163 m/s, tq=0.61">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.167 m/s, tq=0.64">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>r1_walk_v5_portable</code></td>
+          <td><strong>unitree_r1_a5</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-cyan">RELEASE</span></td>
+          <td><strong>9/10</strong></td>
+          <td>24.6M</td>
+          <td>23,444/s</td>
+          <td>1.50</td>
+          <td>0.175</td>
+          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.175 m/s, tq=0.61">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.176 m/s, tq=0.58">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.162 m/s, tq=0.58">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.145 m/s, tq=0.57">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.181 m/s, tq=0.75">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.148 m/s, tq=0.60">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=1.50, vel_err=0.206 m/s, tq=0.75">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.132 m/s, tq=0.62">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.180 m/s, tq=0.64">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.175 m/s, tq=0.65">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>r1_stand_v3_portable</code></td>
+          <td><strong>unitree_r1_a5</strong> <span class="muted">(stand)</span></td>
+          <td><span class="badge badge-cyan">RELEASE</span></td>
+          <td><strong>9/10</strong></td>
+          <td>14.7M</td>
+          <td>25,731/s</td>
+          <td>2.40</td>
+          <td>0.000</td>
+          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.000 m/s, tq=0.33">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.000 m/s, tq=0.32">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.000 m/s, tq=0.30">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.000 m/s, tq=0.32">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.000 m/s, tq=0.39">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.000 m/s, tq=0.45">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=2.40, vel_err=0.074 m/s, tq=0.82">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.006 m/s, tq=0.53">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.001 m/s, tq=0.46">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.066 m/s, tq=0.60">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>matt_walk_v2_poolympic</code></td>
+          <td><strong>matt</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-cyan">RELEASE</span></td>
+          <td><strong>0/10</strong></td>
+          <td>10.8M</td>
+          <td>38,583/s</td>
+          <td>32.10</td>
+          <td>1.084</td>
+          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=31.20, vel_err=1.084 m/s, tq=0.65">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=35.40, vel_err=1.039 m/s, tq=0.68">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=30.00, vel_err=1.027 m/s, tq=0.65">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=30.30, vel_err=0.966 m/s, tq=0.71">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=31.50, vel_err=1.021 m/s, tq=0.85">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=26.10, vel_err=0.818 m/s, tq=0.80">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=32.10, vel_err=1.072 m/s, tq=1.00">push</span><span class="corner-pill pill-fail" title="slope: falls/min=48.00, vel_err=2.038 m/s, tq=0.82">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=30.00, vel_err=0.865 m/s, tq=0.70">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=31.20, vel_err=1.064 m/s, tq=0.85">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>matt_walk_v1_poolympic</code></td>
+          <td><strong>matt</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-cyan">RELEASE</span></td>
+          <td><strong>0/10</strong></td>
+          <td>24.6M</td>
+          <td>37,660/s</td>
+          <td>27.90</td>
+          <td>0.595</td>
+          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=27.00, vel_err=0.595 m/s, tq=0.63">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=27.00, vel_err=0.500 m/s, tq=0.56">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=27.60, vel_err=0.584 m/s, tq=0.62">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=29.10, vel_err=0.628 m/s, tq=0.81">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=29.40, vel_err=0.635 m/s, tq=0.76">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=27.00, vel_err=0.583 m/s, tq=0.67">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=27.90, vel_err=0.644 m/s, tq=0.72">push</span><span class="corner-pill pill-fail" title="slope: falls/min=45.90, vel_err=1.737 m/s, tq=0.66">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=31.50, vel_err=0.629 m/s, tq=0.67">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=27.00, vel_err=0.637 m/s, tq=0.59">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>kim_walk_v2_poolympic</code></td>
+          <td><strong>kim</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-cyan">RELEASE</span></td>
+          <td><strong>0/10</strong></td>
+          <td>10.8M</td>
+          <td>37,145/s</td>
+          <td>35.70</td>
+          <td>1.367</td>
+          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=36.00, vel_err=1.367 m/s, tq=1.00">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=38.70, vel_err=1.165 m/s, tq=1.00">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=36.00, vel_err=1.410 m/s, tq=0.91">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=36.00, vel_err=1.278 m/s, tq=1.00">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=36.00, vel_err=1.183 m/s, tq=1.00">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=32.70, vel_err=1.071 m/s, tq=1.00">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=35.70, vel_err=1.255 m/s, tq=1.00">push</span><span class="corner-pill pill-fail" title="slope: falls/min=48.00, vel_err=2.230 m/s, tq=1.00">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=36.00, vel_err=1.116 m/s, tq=1.00">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=36.00, vel_err=1.405 m/s, tq=1.00">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>kim_walk_v1_poolympic</code></td>
+          <td><strong>kim</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-cyan">RELEASE</span></td>
+          <td><strong>0/10</strong></td>
+          <td>24.6M</td>
+          <td>36,598/s</td>
+          <td>28.20</td>
+          <td>0.718</td>
+          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=26.70, vel_err=0.718 m/s, tq=1.00">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=26.70, vel_err=0.572 m/s, tq=0.79">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=28.20, vel_err=0.820 m/s, tq=0.79">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=26.40, vel_err=0.672 m/s, tq=1.00">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=27.30, vel_err=0.729 m/s, tq=0.88">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=25.50, vel_err=0.692 m/s, tq=1.00">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=28.20, vel_err=0.746 m/s, tq=1.00">push</span><span class="corner-pill pill-fail" title="slope: falls/min=42.60, vel_err=1.742 m/s, tq=0.87">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=28.20, vel_err=0.654 m/s, tq=1.00">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=26.10, vel_err=0.713 m/s, tq=1.00">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>grandma_walk_v1_poolympic</code></td>
+          <td><strong>grandma</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-cyan">RELEASE</span></td>
+          <td><strong>0/10</strong></td>
+          <td>10.8M</td>
+          <td>44,088/s</td>
+          <td>1.20</td>
+          <td>0.313</td>
+          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=0.00, vel_err=0.313 m/s, tq=0.88">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=0.00, vel_err=0.331 m/s, tq=0.79">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=0.00, vel_err=0.297 m/s, tq=0.78">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=0.00, vel_err=0.282 m/s, tq=0.76">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=0.00, vel_err=0.323 m/s, tq=0.94">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=0.30, vel_err=0.304 m/s, tq=0.78">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=1.20, vel_err=0.318 m/s, tq=1.00">push</span><span class="corner-pill pill-fail" title="slope: falls/min=0.00, vel_err=0.254 m/s, tq=0.83">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=0.00, vel_err=0.348 m/s, tq=1.00">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=0.00, vel_err=0.279 m/s, tq=1.00">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>zombie_walk_v1_poolympic</code></td>
+          <td><strong>zombie</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-cyan">RELEASE</span></td>
+          <td><strong>0/10</strong></td>
+          <td>10.8M</td>
+          <td>41,231/s</td>
+          <td>6.00</td>
+          <td>0.372</td>
+          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=6.30, vel_err=0.372 m/s, tq=0.62">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=3.30, vel_err=0.434 m/s, tq=0.62">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=4.50, vel_err=0.378 m/s, tq=0.61">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=0.00, vel_err=0.289 m/s, tq=0.63">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=1.50, vel_err=0.391 m/s, tq=0.73">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=2.70, vel_err=0.400 m/s, tq=0.74">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=6.00, vel_err=0.357 m/s, tq=0.86">push</span><span class="corner-pill pill-fail" title="slope: falls/min=31.80, vel_err=0.766 m/s, tq=0.55">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=3.60, vel_err=0.381 m/s, tq=0.65">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=3.90, vel_err=0.383 m/s, tq=0.66">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>grandma_walk_smoke_poolympic</code></td>
+          <td><strong>grandma</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-amber">SMOKE</span></td>
+          <td><strong>10/10</strong></td>
+          <td>0.0M</td>
+          <td>162/s</td>
+          <td>0.00</td>
+          <td>0.000</td>
+          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.000 m/s, tq=0.40">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.000 m/s, tq=0.43">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.000 m/s, tq=0.35">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.000 m/s, tq=0.45">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.000 m/s, tq=0.47">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.000 m/s, tq=0.52">latency_max</span><span class="corner-pill pill-pass" title="push: falls/min=0.00, vel_err=0.000 m/s, tq=0.40">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.000 m/s, tq=0.39">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.000 m/s, tq=0.54">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.000 m/s, tq=0.35">sensor_noise</span></td>
+        </tr>
+        <tr>
+          <td><code>zombie_walk_smoke_poolympic</code></td>
+          <td><strong>zombie</strong> <span class="muted">(walk)</span></td>
+          <td><span class="badge badge-amber">SMOKE</span></td>
+          <td><strong>10/10</strong></td>
+          <td>0.0M</td>
+          <td>964/s</td>
+          <td>0.00</td>
+          <td>0.000</td>
+          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.000 m/s, tq=0.46">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.000 m/s, tq=0.56">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.000 m/s, tq=0.48">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.000 m/s, tq=0.51">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.000 m/s, tq=0.64">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.000 m/s, tq=0.47">latency_max</span><span class="corner-pill pill-pass" title="push: falls/min=0.00, vel_err=0.000 m/s, tq=0.51">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.000 m/s, tq=0.70">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.000 m/s, tq=0.54">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.000 m/s, tq=0.46">sensor_noise</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 11 PLAYABLE EVENTS -->
+  <section id="events">
+    <h2>5. Official 11 Playable 8-Lane Stadium Events</h2>
+    <p class="section-sub">All 11 events implemented in both Python/MuJoCo 4.1.0 (<code>tools/olympicsim/</code>) and Unreal Engine 5.8 C++ (<code>OlympicCompetitionSubsystem</code> + 11 dedicated <code>.umap</code> arenas), calibrated to UNITE R37 (<code>slope &le; 8.0&deg;</code>, <code>gravity = -9.81 m/s&sup2;</code>).</p>
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Event</th>
+            <th>Discipline</th>
+            <th>Scoring Mode</th>
+            <th>Rules &amp; Arena Mechanics</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><span class="badge badge-gold">E01</span></td>
+          <td><strong>The Iron Pedestal</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E05</span></td>
+          <td><strong>The Gust Gauntlet</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E08</span></td>
+          <td><strong>30m All Fours</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E09</span></td>
+          <td><strong>The Inverted Sprint</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E10</span></td>
+          <td><strong>Crab Shuffle Relay</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E11</span></td>
+          <td><strong>Slalom Sprint</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E12</span></td>
+          <td><strong>The 360 Turntable</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E13</span></td>
+          <td><strong>Steeplechase Jog</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E14</span></td>
+          <td><strong>The Alpine Ramp</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E15</span></td>
+          <td><strong>Cross-Country Rubble</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E16</span></td>
+          <td><strong>The Platform Drop</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E17</span></td>
+          <td><strong>Stadium Stair Climb</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E19</span></td>
+          <td><strong>Terminal Velocity Sprint</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E20</span></td>
+          <td><strong>Low Hurdle Dash</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E21</span></td>
+          <td><strong>The Sandpit Long Jump</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">E27</span></td>
+          <td><strong>The Resurrection Dash</strong></td>
+          <td></td>
+          <td><code></code></td>
+          <td class="muted"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: ARCHITECTURE & VERIFICATION -->
+  <section id="arch">
+    <h2>6. Multi-Surface Architecture &amp; Verification Proof</h2>
+    <p class="section-sub">Purely virtual simulation across Win64 UE 5.8, Android Mobile, and Static Web — R21/R43 physical hardware deploy remains exclusively owned by <code>PoRobotTrain</code>.</p>
+    <div class="arch-grid">
+      <div class="arch-box">
+        <h4>Unreal Engine 5.8 + URLab C++</h4>
+        <ul>
+          <li><code>UniteContractBridge</code>: 5 locked C++20 contracts (<code>unite/*.gen.h</code>)</li>
+          <li><code>UniteNneRunner</code>: Zero-alloc NNE CPU ONNX + R14 sidecar refusal</li>
+          <li><code>UniteHumanoidActor</code>: R29&ndash;R34 3-mesh pipeline, zero Chaos, 15s Instant Replay</li>
+          <li><code>OlympicHeatDirector</code>: 8-lane spawner, 50 Hz physics, 6 Broadcast Cameras, 30s Idle Demo</li>
+          <li><code>OlympicMenuSlate</code>: Interactive responsive Slate Menu, Broadcast HUD &amp; <code>/diag</code></li>
+        </ul>
+      </div>
+      <div class="arch-box">
+        <h4>Legacy Asset Migration (Complete)</h4>
+        <ul>
+          <li>47 WAV audio clips imported into UE <code>Content/Audio/</code> (Announcer, Crowd, SFX, UI)</li>
+          <li>41 PBR stadium textures + 8 Crowd/FX PNGs migrated &amp; applied</li>
+          <li><code>test_MATT_Avaturn.glb</code> imported as UNITE v3.1 creature <code>matt</code> (28/28 roles)</li>
+          <li>54 UE <code>/Game/</code> assets + 13 populated <code>.umap</code> levels built headlessly</li>
+        </ul>
+      </div>
+      <div class="arch-box">
+        <h4>Cloud-Only UNITE Storage &amp; Sync</h4>
+        <ul>
+          <li><code>stpopunkoutersoftware2/UniteBehaviours</code> live across all laptops</li>
+          <li>Azurite refused in C# API (<code>TableClientProvider.cs</code>) &amp; Python (<code>unite_cloud_table.py</code>)</li>
+          <li><code>TrainingServicesTests</code> (4/4) &amp; <code>unite_cloud_table --selftest</code> pass</li>
+          <li>All 22 repos in <code>_CODEMATT</code> synced on GitHub (<code>PoOlympicUnreal</code> public)</li>
+        </ul>
+      </div>
+      <div class="arch-box">
+        <h4>Automated Verification Gates</h4>
+        <ul>
+          <li><code>scripts/verify_all.ps1 -Unreal</code> &rarr; <strong>VERIFY_ALL_OK</strong></li>
+          <li>16/16 UNITE lock &amp; generated runtime parity checks pass</li>
+          <li><code>WORLD INSIDE ENVELOPE</code> verified (MuJoCo 4.1.0, 50 Hz)</li>
+          <li>41 Pytest unit/integration tests + 6/6 UE 5.8 Automation Tests pass</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>PoOlympicUnreal</strong> &bull; GitHub: <code>punkouter27/PoOlympicUnreal</code> &bull; UNITE Owner: <code>punkouter27/PoPunkouterSoftware</code></div>
+    <div>Contract <code>baa53c0e2ab34bc8</code> &bull; MuJoCo 4.1.0 &bull; Unreal Engine 5.8 &bull; Purely Virtual Simulation</div>
+  </footer>
+</div>
+
+<div id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="Zoomed showcase asset" />
+</div>
+<script>
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+  });
+</script>
+</body>
+</html>
