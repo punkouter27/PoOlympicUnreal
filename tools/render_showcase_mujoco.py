@@ -53,7 +53,7 @@ def load_unite_contract(creature_id: str):
 
 
 def pick_r1_onnx() -> tuple[Path, str]:
-    for run in ("r1_walk_v7_portable", "r1_walk_v6_portable", "r1_walk_v5_portable", "r1_walk_v3_poolympic"):
+    for run in ("r1_walk_v8_portable", "r1_walk_v7_portable", "r1_walk_v6_portable", "r1_walk_v5_portable", "r1_walk_v3_poolympic"):
         p = RUNS_DIR / run / "policy.onnx"
         if p.is_file():
             return p, run

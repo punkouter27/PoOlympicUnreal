@@ -33,18 +33,19 @@ def load_json(path: Path) -> dict | list:
 def collect_runs() -> list[dict]:
     rows = []
     preferred = [
+        "r1_walk_v8_portable",
         "r1_walk_v7_portable",
         "r1_walk_v6_portable",
         "r1_walk_v5_portable",
         "r1_stand_v3_portable",
+        "grandma_walk_v2_poolympic",
+        "grandma_walk_v1_poolympic",
+        "zombie_walk_v2_poolympic",
+        "zombie_walk_v1_poolympic",
         "matt_walk_v2_poolympic",
         "matt_walk_v1_poolympic",
         "kim_walk_v2_poolympic",
         "kim_walk_v1_poolympic",
-        "grandma_walk_v1_poolympic",
-        "zombie_walk_v1_poolympic",
-        "grandma_walk_smoke_poolympic",
-        "zombie_walk_smoke_poolympic",
     ]
     seen = set()
     for name in preferred:
