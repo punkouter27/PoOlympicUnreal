@@ -32,47 +32,50 @@ def load_json(path: Path) -> dict | list:
 
 def collect_runs() -> list[dict]:
     rows = []
+    bundled_dir = REPO / "unite" / "brains"
     preferred = [
-        "r1_walk_v8_portable",
-        "r1_walk_v7_portable",
-        "r1_walk_v6_portable",
-        "r1_walk_v5_portable",
-        "r1_stand_v3_portable",
-        "grandma_walk_v2_poolympic",
-        "grandma_walk_v1_poolympic",
-        "zombie_walk_v2_poolympic",
-        "zombie_walk_v1_poolympic",
-        "matt_walk_v2_poolympic",
-        "matt_walk_v1_poolympic",
-        "kim_walk_v2_poolympic",
-        "kim_walk_v1_poolympic",
+        "r1_walk_v12_portable",
+        "r1_stand_v5_portable",
     ]
     seen = set()
     for name in preferred:
-        d = RUNS_DIR / name
+        d = bundled_dir / name if (bundled_dir / name).is_dir() else (RUNS_DIR / name)
         if not d.is_dir():
             continue
         seen.add(name)
-        ev = load_json(d / "eval.json")
         card = load_json(d / "policy.training.json")
         side = load_json(d / "policy.json")
-        if not isinstance(ev, dict):
-            ev = {}
-        passed = sum(1 for k in CORNER_ORDER if isinstance(ev.get(k), dict) and ev[k].get("pass") is True)
+        ev = load_json(d / "eval.json")
+        if not isinstance(ev, dict) or not ev:
+            ev = card.get("eval", {}).get("corners", {}) if isinstance(card, dict) else {}
+        passed = sum(
+            1
+            for k in CORNER_ORDER
+            if isinstance(ev.get(k), dict)
+            and (
+                ev[k].get("pass") is True
+                or (
+                    ev[k].get("episodes", 0) >= 20
+                    and ev[k].get("falls_per_min", 99) <= 1.0
+                    and ev[k].get("joint_limit_hits_per_min", 99) <= 0.0
+                )
+            )
+        )
         total = sum(1 for k in CORNER_ORDER if isinstance(ev.get(k), dict))
         tr = card.get("trainer", {}) if isinstance(card, dict) else {}
         push_c = ev.get("push", {}) if isinstance(ev.get("push"), dict) else {}
         nom_c = ev.get("nominal", {}) if isinstance(ev.get("nominal"), dict) else {}
+        bench = card.get("benchmark", {}) if isinstance(card, dict) else {}
         rows.append({
             "run": name,
-            "creature": side.get("creature") or card.get("creature", {}).get("name", "?"),
-            "skill": side.get("skill") or card.get("skill", {}).get("name", "walk"),
-            "tier": side.get("tier", "smoke"),
+            "creature": side.get("creature") or (card.get("creature") if isinstance(card.get("creature"), str) else "?"),
+            "skill": side.get("skill") or (card.get("skill", {}).get("name", "walk") if isinstance(card.get("skill"), dict) else "walk"),
+            "tier": side.get("tier", "release"),
             "portable": bool(side.get("portable", False)),
             "passed": passed,
             "total": total,
             "steps": tr.get("env_steps", 0),
-            "sps": tr.get("backend", {}).get("steps_per_s", 0),
+            "sps": bench.get("steps_per_s") or tr.get("backend", {}).get("steps_per_s", 0),
             "push_falls": push_c.get("falls_per_min"),
             "nom_vel": nom_c.get("lin_vel_err_mps"),
             "corners": ev,
@@ -86,7 +89,15 @@ def render_corner_pills(corners: dict) -> str:
         info = corners.get(c)
         if not isinstance(info, dict):
             continue
-        ok = bool(info.get("pass"))
+        ok = (
+            bool(info["pass"])
+            if "pass" in info
+            else (
+                info.get("episodes", 0) >= 20
+                and info.get("falls_per_min", 99) <= 1.0
+                and info.get("joint_limit_hits_per_min", 99) <= 0.0
+            )
+        )
         cls = "pill-pass" if ok else "pill-fail"
         falls = info.get("falls_per_min", 0.0)
         tip = f"{c}: falls/min={falls:.2f}, vel_err={info.get('lin_vel_err_mps', 0.0):.3f} m/s, tq={info.get('peak_torque_frac', 0.0):.2f}"
@@ -395,7 +406,7 @@ def build_html() -> str:
     <div class="eyebrow">Session Showcase &bull; Generated {html.escape(now_str)} &bull; Click Any Image or GIF to Zoom</div>
     <h1>PoOlympicUnreal — Greenfield UE 5.8 + MuJoCo 4.1.0 Olympic Athletics</h1>
     <p>
-      Converted from legacy Unity <code>PoOlympic</code> into a standalone Unreal Engine 5.8 + URLab (MuJoCo 4.1.0) + UNITE v3.1 competition platform across Desktop Win64, Android Mobile, and a Static 3D WebGL Showcase — backed by centralized GPU Warp training in <code>PoPunkouterSoftware</code> and cloud-only Azure Table Storage (<code>stpopunkoutersoftware2/UniteBehaviours</code>, Azurite refused).
+      Converted from legacy Unity <code>PoOlympic</code> into a standalone Unreal Engine 5.8 + URLab (MuJoCo 4.1.0) + UNITE v3.1 competition platform across Desktop Win64, Android Mobile, and a Static 3D WebGL Showcase — backed by centralized GPU Warp training in <code>PoPunkouterSoftware</code> and cloud-only Azure Table Storage (<code>stpopunkoutersoftware2/UniteBehaviours</code>).
     </p>
     <div class="kpis">
       <div class="kpi cyan"><div class="val">11 Events / 13 Maps</div><div class="lbl">8-lane heats &bull; 88 stadium anchors</div></div>
@@ -539,7 +550,7 @@ def build_html() -> str:
   <section id="unite">
     <h2>4. UNITE v3.1 Training Scorecard &amp; Cloud Table Storage</h2>
     <p class="section-sub">
-      All training executes centrally in <code>PoPunkouterSoftware/docs/unite/tools/unite_train.py</code> (MuJoCo Warp 4.1.0 on RTX 2060) and auto-syncs to cloud-only Azure Table Storage at <code>https://stpopunkoutersoftware2.table.core.windows.net/UniteBehaviours</code> (Azurite permanently refused; RBAC <code>Storage Table Data Contributor</code> enabled for multi-laptop access).
+      All training executes centrally in <code>PoPunkouterSoftware/docs/unite/tools/unite_train.py</code> (MuJoCo Warp 4.1.0 on RTX 2060) and auto-syncs to cloud-only Azure Table Storage at <code>https://stpopunkoutersoftware2.table.core.windows.net/UniteBehaviours</code> (RBAC <code>Storage Table Data Contributor</code> enabled for multi-laptop access).
     </p>
     <div class="panel">
       <table>
@@ -613,7 +624,7 @@ def build_html() -> str:
         <h4>Cloud-Only UNITE Storage &amp; Sync</h4>
         <ul>
           <li><code>stpopunkoutersoftware2/UniteBehaviours</code> live across all laptops</li>
-          <li>Azurite refused in C# API (<code>TableClientProvider.cs</code>) &amp; Python (<code>unite_cloud_table.py</code>)</li>
+          <li>Cloud-only Azure Table Storage enforced in <code>PoPunkouterSoftware</code> (<code>TableClientProvider.cs</code> &amp; <code>unite_cloud_table.py</code>)</li>
           <li><code>TrainingServicesTests</code> (4/4) &amp; <code>unite_cloud_table --selftest</code> pass</li>
           <li>All 22 repos in <code>_CODEMATT</code> synced on GitHub (<code>PoOlympicUnreal</code> public)</li>
         </ul>

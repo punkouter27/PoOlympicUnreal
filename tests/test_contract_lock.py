@@ -11,7 +11,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 UNITE_ROOT = ROOT.parent / "PoPunkouterSoftware" / "docs" / "unite"
-EXPECTED_CREATURES = ["unitree_r1_a5", "kim", "grandma", "zombie", "matt"]
+EXPECTED_CREATURES = ["unitree_r1_a5"]
+EXPECTED_BRAINS = ["r1_stand_v5_portable", "r1_walk_v12_portable"]
 HUMANOID_IFACE_16 = "baa53c0e2ab34bc8"
 
 
@@ -25,12 +26,13 @@ def _load_gen_module(cid: str):
     return mod
 
 
-def test_contracts_lock_contains_all_five_humanoids():
+def test_contracts_lock_contains_adopted_humanoid():
     lock_path = ROOT / "contracts.lock.json"
     assert lock_path.is_file()
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
     assert lock["lock_version"] == 2
     by_id = {c["id"]: c for c in lock["creatures"]}
+    assert set(by_id) == set(EXPECTED_CREATURES)
     for cid in EXPECTED_CREATURES:
         assert cid in by_id, f"Missing locked creature {cid}"
         entry = by_id[cid]
@@ -116,18 +118,33 @@ def test_golden_obs_parity_when_unite_present_r12(cid: str):
 
 
 def test_no_onnx_without_valid_sidecar_r23():
-    """R23: Fail if any .onnx exists in the repo without a matching UNITE sidecar."""
+    """R23 + R41 + R52: Every .onnx lives in unite/brains/<name>/ with a 4-file portable UNITE package."""
+    app_cfg = json.loads((ROOT / "unite.app.json").read_text(encoding="utf-8"))
+    assert app_cfg["brains_dir"] == "unite/brains"
+    brains_root = (ROOT / app_cfg["brains_dir"]).resolve()
+
     lock = json.loads((ROOT / "contracts.lock.json").read_text(encoding="utf-8"))
     valid_ifaces = {c["hashes"]["interface_sha256"] for c in lock["creatures"]}
+    mod = _load_gen_module("unitree_r1_a5")
+
+    found_names: set[str] = set()
     for onnx_path in ROOT.rglob("*.onnx"):
         if any(part in {".venv", "Plugins", "Intermediate", "Saved"} for part in onnx_path.parts):
             continue
+        assert onnx_path.resolve().is_relative_to(brains_root), f"R52 violation: {onnx_path} outside unite/brains/"
+        pkg_dir = onnx_path.parent
+        found_names.add(pkg_dir.name)
+        for req_name in ("policy.onnx", "policy.json", "policy.training.json", "train_log.csv"):
+            assert (pkg_dir / req_name).is_file(), f"R52 package missing {req_name} in {pkg_dir}"
         sidecar = onnx_path.with_suffix(".json")
-        assert sidecar.is_file(), f"R23 violation: {onnx_path} has no sidecar {sidecar.name}"
         meta = json.loads(sidecar.read_text(encoding="utf-8"))
         assert meta.get("interface_sha256") in valid_ifaces, (
             f"R23 violation: {onnx_path} sidecar interface_sha256 matches no locked contract"
         )
+        assert mod.verify_sidecar(meta, require_portable=True) == [], (
+            f"R41 violation: {onnx_path} failed require_portable check"
+        )
+    assert found_names == set(EXPECTED_BRAINS)
 
 
 def test_world_json_real_earth_invariants_r19_r37():

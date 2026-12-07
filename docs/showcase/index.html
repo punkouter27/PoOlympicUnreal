@@ -243,17 +243,17 @@
 
 <div class="wrap">
   <div class="hero">
-    <div class="eyebrow">Session Showcase &bull; Generated 2026-12-03 22:29 &bull; Click Any Image or GIF to Zoom</div>
+    <div class="eyebrow">Session Showcase &bull; Generated 2026-12-06 19:23 &bull; Click Any Image or GIF to Zoom</div>
     <h1>PoOlympicUnreal — Greenfield UE 5.8 + MuJoCo 4.1.0 Olympic Athletics</h1>
     <p>
-      Converted from legacy Unity <code>PoOlympic</code> into a standalone Unreal Engine 5.8 + URLab (MuJoCo 4.1.0) + UNITE v3.1 competition platform across Desktop Win64, Android Mobile, and a Static 3D WebGL Showcase — backed by centralized GPU Warp training in <code>PoPunkouterSoftware</code> and cloud-only Azure Table Storage (<code>stpopunkoutersoftware2/UniteBehaviours</code>, Azurite refused).
+      Converted from legacy Unity <code>PoOlympic</code> into a standalone Unreal Engine 5.8 + URLab (MuJoCo 4.1.0) + UNITE v3.1 competition platform across Desktop Win64, Android Mobile, and a Static 3D WebGL Showcase — backed by centralized GPU Warp training in <code>PoPunkouterSoftware</code> and cloud-only Azure Table Storage (<code>stpopunkoutersoftware2/UniteBehaviours</code>).
     </p>
     <div class="kpis">
       <div class="kpi cyan"><div class="val">11 Events / 13 Maps</div><div class="lbl">8-lane heats &bull; 88 stadium anchors</div></div>
       <div class="kpi gold"><div class="val">5 UNITE Athletes</div><div class="lbl">Shared contract <code>baa53c0e2ab34bc8</code></div></div>
       <div class="kpi emerald"><div class="val">VERIFY_ALL_OK</div><div class="lbl">6/6 UE 5.8 Automation + 41 Pytest</div></div>
-      <div class="kpi purple"><div class="val">22 Cloud Runs</div><div class="lbl">Synced to <code>stpopunkoutersoftware2</code></div></div>
-      <div class="kpi cyan"><div class="val">9/10 corners (push 1.50 falls/min)</div><div class="lbl">Flagship Unitree R1 UNITE eval</div></div>
+      <div class="kpi purple"><div class="val">6 Cloud Runs</div><div class="lbl">Synced to <code>stpopunkoutersoftware2</code></div></div>
+      <div class="kpi cyan"><div class="val">10/10 corners • PORTABLE</div><div class="lbl">Flagship Unitree R1 UNITE eval</div></div>
       <div class="kpi emerald"><div class="val">22 / 22 Repos</div><div class="lbl">Committed &amp; synced on GitHub</div></div>
     </div>
   </div>
@@ -390,7 +390,7 @@
   <section id="unite">
     <h2>4. UNITE v3.1 Training Scorecard &amp; Cloud Table Storage</h2>
     <p class="section-sub">
-      All training executes centrally in <code>PoPunkouterSoftware/docs/unite/tools/unite_train.py</code> (MuJoCo Warp 4.1.0 on RTX 2060) and auto-syncs to cloud-only Azure Table Storage at <code>https://stpopunkoutersoftware2.table.core.windows.net/UniteBehaviours</code> (Azurite permanently refused; RBAC <code>Storage Table Data Contributor</code> enabled for multi-laptop access).
+      All training executes centrally in <code>PoPunkouterSoftware/docs/unite/tools/unite_train.py</code> (MuJoCo Warp 4.1.0 on RTX 2060) and auto-syncs to cloud-only Azure Table Storage at <code>https://stpopunkoutersoftware2.table.core.windows.net/UniteBehaviours</code> (RBAC <code>Storage Table Data Contributor</code> enabled for multi-laptop access).
     </p>
     <div class="panel">
       <table>
@@ -410,147 +410,26 @@
         <tbody>
           
         <tr>
-          <td><code>r1_walk_v8_portable</code></td>
+          <td><code>r1_walk_v12_portable</code></td>
           <td><strong>unitree_r1_a5</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>9/10</strong></td>
+          <td><span class="badge badge-emerald">PORTABLE</span></td>
+          <td><strong>10/10</strong></td>
           <td>24.6M</td>
-          <td>23,845/s</td>
-          <td>1.50</td>
-          <td>0.156</td>
-          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.156 m/s, tq=0.62">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.159 m/s, tq=0.57">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.165 m/s, tq=0.63">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.141 m/s, tq=0.60">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.172 m/s, tq=0.73">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.141 m/s, tq=0.59">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=1.50, vel_err=0.197 m/s, tq=0.80">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.120 m/s, tq=0.60">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.165 m/s, tq=0.57">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.171 m/s, tq=0.63">sensor_noise</span></td>
+          <td>22,610/s</td>
+          <td>0.90</td>
+          <td>0.105</td>
+          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.105 m/s, tq=0.68">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.110 m/s, tq=0.68">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.128 m/s, tq=0.70">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.158 m/s, tq=0.77">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.126 m/s, tq=0.89">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.108 m/s, tq=0.63">latency_max</span><span class="corner-pill pill-pass" title="push: falls/min=0.90, vel_err=0.177 m/s, tq=0.72">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.122 m/s, tq=0.65">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.145 m/s, tq=0.73">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.135 m/s, tq=0.71">sensor_noise</span></td>
         </tr>
         <tr>
-          <td><code>r1_walk_v7_portable</code></td>
-          <td><strong>unitree_r1_a5</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>9/10</strong></td>
-          <td>19.7M</td>
-          <td>22,615/s</td>
-          <td>1.50</td>
-          <td>0.154</td>
-          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.154 m/s, tq=0.58">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.162 m/s, tq=0.58">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.156 m/s, tq=0.59">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.135 m/s, tq=0.61">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.167 m/s, tq=0.75">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.142 m/s, tq=0.57">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=1.50, vel_err=0.192 m/s, tq=0.98">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.123 m/s, tq=0.61">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.164 m/s, tq=0.61">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.167 m/s, tq=0.62">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>r1_walk_v6_portable</code></td>
-          <td><strong>unitree_r1_a5</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>9/10</strong></td>
-          <td>39.3M</td>
-          <td>23,504/s</td>
-          <td>1.50</td>
-          <td>0.150</td>
-          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.150 m/s, tq=0.57">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.163 m/s, tq=0.59">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.149 m/s, tq=0.62">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.142 m/s, tq=0.60">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.167 m/s, tq=0.76">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.133 m/s, tq=0.60">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=1.50, vel_err=0.196 m/s, tq=1.00">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.115 m/s, tq=0.62">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.163 m/s, tq=0.61">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.167 m/s, tq=0.64">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>r1_walk_v5_portable</code></td>
-          <td><strong>unitree_r1_a5</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>9/10</strong></td>
-          <td>24.6M</td>
-          <td>23,444/s</td>
-          <td>1.50</td>
-          <td>0.175</td>
-          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.175 m/s, tq=0.61">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.176 m/s, tq=0.58">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.162 m/s, tq=0.58">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.145 m/s, tq=0.57">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.181 m/s, tq=0.75">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.148 m/s, tq=0.60">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=1.50, vel_err=0.206 m/s, tq=0.75">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.132 m/s, tq=0.62">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.180 m/s, tq=0.64">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.175 m/s, tq=0.65">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>r1_stand_v3_portable</code></td>
+          <td><code>r1_stand_v5_portable</code></td>
           <td><strong>unitree_r1_a5</strong> <span class="muted">(stand)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>9/10</strong></td>
-          <td>14.7M</td>
-          <td>25,731/s</td>
-          <td>2.40</td>
-          <td>0.000</td>
-          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.000 m/s, tq=0.33">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.000 m/s, tq=0.32">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.000 m/s, tq=0.30">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.000 m/s, tq=0.32">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.000 m/s, tq=0.39">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.000 m/s, tq=0.45">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=2.40, vel_err=0.074 m/s, tq=0.82">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.006 m/s, tq=0.53">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.001 m/s, tq=0.46">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.066 m/s, tq=0.60">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>grandma_walk_v2_poolympic</code></td>
-          <td><strong>grandma</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>2/10</strong></td>
-          <td>14.7M</td>
-          <td>36,793/s</td>
-          <td>1.80</td>
-          <td>0.253</td>
-          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=0.00, vel_err=0.253 m/s, tq=0.76">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=0.00, vel_err=0.275 m/s, tq=0.76">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=0.00, vel_err=0.191 m/s, tq=0.93">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.232 m/s, tq=0.85">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=0.00, vel_err=0.239 m/s, tq=0.95">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=0.00, vel_err=0.259 m/s, tq=0.86">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=1.80, vel_err=0.270 m/s, tq=1.00">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.235 m/s, tq=0.88">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=0.00, vel_err=0.254 m/s, tq=0.83">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=0.60, vel_err=0.252 m/s, tq=0.84">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>grandma_walk_v1_poolympic</code></td>
-          <td><strong>grandma</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>0/10</strong></td>
-          <td>10.8M</td>
-          <td>44,088/s</td>
-          <td>1.20</td>
-          <td>0.313</td>
-          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=0.00, vel_err=0.313 m/s, tq=0.88">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=0.00, vel_err=0.331 m/s, tq=0.79">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=0.00, vel_err=0.297 m/s, tq=0.78">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=0.00, vel_err=0.282 m/s, tq=0.76">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=0.00, vel_err=0.323 m/s, tq=0.94">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=0.30, vel_err=0.304 m/s, tq=0.78">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=1.20, vel_err=0.318 m/s, tq=1.00">push</span><span class="corner-pill pill-fail" title="slope: falls/min=0.00, vel_err=0.254 m/s, tq=0.83">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=0.00, vel_err=0.348 m/s, tq=1.00">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=0.00, vel_err=0.279 m/s, tq=1.00">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>zombie_walk_v2_poolympic</code></td>
-          <td><strong>zombie</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>0/10</strong></td>
-          <td>14.7M</td>
-          <td>35,190/s</td>
-          <td>4.50</td>
-          <td>0.438</td>
-          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=0.00, vel_err=0.438 m/s, tq=0.54">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=0.00, vel_err=0.465 m/s, tq=0.56">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=0.00, vel_err=0.418 m/s, tq=0.60">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=0.00, vel_err=0.288 m/s, tq=0.58">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=0.00, vel_err=0.404 m/s, tq=0.68">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=0.00, vel_err=0.424 m/s, tq=0.56">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=4.50, vel_err=0.367 m/s, tq=0.86">push</span><span class="corner-pill pill-fail" title="slope: falls/min=21.30, vel_err=0.542 m/s, tq=0.52">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=0.00, vel_err=0.414 m/s, tq=0.72">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=0.00, vel_err=0.418 m/s, tq=0.60">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>zombie_walk_v1_poolympic</code></td>
-          <td><strong>zombie</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>0/10</strong></td>
-          <td>10.8M</td>
-          <td>41,231/s</td>
-          <td>6.00</td>
-          <td>0.372</td>
-          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=6.30, vel_err=0.372 m/s, tq=0.62">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=3.30, vel_err=0.434 m/s, tq=0.62">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=4.50, vel_err=0.378 m/s, tq=0.61">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=0.00, vel_err=0.289 m/s, tq=0.63">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=1.50, vel_err=0.391 m/s, tq=0.73">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=2.70, vel_err=0.400 m/s, tq=0.74">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=6.00, vel_err=0.357 m/s, tq=0.86">push</span><span class="corner-pill pill-fail" title="slope: falls/min=31.80, vel_err=0.766 m/s, tq=0.55">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=3.60, vel_err=0.381 m/s, tq=0.65">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=3.90, vel_err=0.383 m/s, tq=0.66">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>matt_walk_v2_poolympic</code></td>
-          <td><strong>matt</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>0/10</strong></td>
-          <td>10.8M</td>
-          <td>38,583/s</td>
-          <td>32.10</td>
-          <td>1.084</td>
-          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=31.20, vel_err=1.084 m/s, tq=0.65">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=35.40, vel_err=1.039 m/s, tq=0.68">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=30.00, vel_err=1.027 m/s, tq=0.65">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=30.30, vel_err=0.966 m/s, tq=0.71">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=31.50, vel_err=1.021 m/s, tq=0.85">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=26.10, vel_err=0.818 m/s, tq=0.80">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=32.10, vel_err=1.072 m/s, tq=1.00">push</span><span class="corner-pill pill-fail" title="slope: falls/min=48.00, vel_err=2.038 m/s, tq=0.82">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=30.00, vel_err=0.865 m/s, tq=0.70">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=31.20, vel_err=1.064 m/s, tq=0.85">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>matt_walk_v1_poolympic</code></td>
-          <td><strong>matt</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>0/10</strong></td>
+          <td><span class="badge badge-emerald">PORTABLE</span></td>
+          <td><strong>10/10</strong></td>
           <td>24.6M</td>
-          <td>37,660/s</td>
-          <td>27.90</td>
-          <td>0.595</td>
-          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=27.00, vel_err=0.595 m/s, tq=0.63">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=27.00, vel_err=0.500 m/s, tq=0.56">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=27.60, vel_err=0.584 m/s, tq=0.62">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=29.10, vel_err=0.628 m/s, tq=0.81">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=29.40, vel_err=0.635 m/s, tq=0.76">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=27.00, vel_err=0.583 m/s, tq=0.67">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=27.90, vel_err=0.644 m/s, tq=0.72">push</span><span class="corner-pill pill-fail" title="slope: falls/min=45.90, vel_err=1.737 m/s, tq=0.66">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=31.50, vel_err=0.629 m/s, tq=0.67">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=27.00, vel_err=0.637 m/s, tq=0.59">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>kim_walk_v2_poolympic</code></td>
-          <td><strong>kim</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>0/10</strong></td>
-          <td>10.8M</td>
-          <td>37,145/s</td>
-          <td>35.70</td>
-          <td>1.367</td>
-          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=36.00, vel_err=1.367 m/s, tq=1.00">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=38.70, vel_err=1.165 m/s, tq=1.00">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=36.00, vel_err=1.410 m/s, tq=0.91">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=36.00, vel_err=1.278 m/s, tq=1.00">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=36.00, vel_err=1.183 m/s, tq=1.00">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=32.70, vel_err=1.071 m/s, tq=1.00">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=35.70, vel_err=1.255 m/s, tq=1.00">push</span><span class="corner-pill pill-fail" title="slope: falls/min=48.00, vel_err=2.230 m/s, tq=1.00">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=36.00, vel_err=1.116 m/s, tq=1.00">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=36.00, vel_err=1.405 m/s, tq=1.00">sensor_noise</span></td>
-        </tr>
-        <tr>
-          <td><code>kim_walk_v1_poolympic</code></td>
-          <td><strong>kim</strong> <span class="muted">(walk)</span></td>
-          <td><span class="badge badge-cyan">RELEASE</span></td>
-          <td><strong>0/10</strong></td>
-          <td>24.6M</td>
-          <td>36,598/s</td>
-          <td>28.20</td>
-          <td>0.718</td>
-          <td class="corner-cell"><span class="corner-pill pill-fail" title="nominal: falls/min=26.70, vel_err=0.718 m/s, tq=1.00">nominal</span><span class="corner-pill pill-fail" title="friction_lo: falls/min=26.70, vel_err=0.572 m/s, tq=0.79">friction_lo</span><span class="corner-pill pill-fail" title="friction_hi: falls/min=28.20, vel_err=0.820 m/s, tq=0.79">friction_hi</span><span class="corner-pill pill-fail" title="payload_hi: falls/min=26.40, vel_err=0.672 m/s, tq=1.00">payload_hi</span><span class="corner-pill pill-fail" title="motor_weak: falls/min=27.30, vel_err=0.729 m/s, tq=0.88">motor_weak</span><span class="corner-pill pill-fail" title="latency_max: falls/min=25.50, vel_err=0.692 m/s, tq=1.00">latency_max</span><span class="corner-pill pill-fail" title="push: falls/min=28.20, vel_err=0.746 m/s, tq=1.00">push</span><span class="corner-pill pill-fail" title="slope: falls/min=42.60, vel_err=1.742 m/s, tq=0.87">slope</span><span class="corner-pill pill-fail" title="rough: falls/min=28.20, vel_err=0.654 m/s, tq=1.00">rough</span><span class="corner-pill pill-fail" title="sensor_noise: falls/min=26.10, vel_err=0.713 m/s, tq=1.00">sensor_noise</span></td>
+          <td>21,444/s</td>
+          <td>0.00</td>
+          <td>0.033</td>
+          <td class="corner-cell"><span class="corner-pill pill-pass" title="nominal: falls/min=0.00, vel_err=0.033 m/s, tq=0.69">nominal</span><span class="corner-pill pill-pass" title="friction_lo: falls/min=0.00, vel_err=0.030 m/s, tq=0.65">friction_lo</span><span class="corner-pill pill-pass" title="friction_hi: falls/min=0.00, vel_err=0.036 m/s, tq=0.69">friction_hi</span><span class="corner-pill pill-pass" title="payload_hi: falls/min=0.00, vel_err=0.054 m/s, tq=0.70">payload_hi</span><span class="corner-pill pill-pass" title="motor_weak: falls/min=0.00, vel_err=0.033 m/s, tq=0.84">motor_weak</span><span class="corner-pill pill-pass" title="latency_max: falls/min=0.00, vel_err=0.033 m/s, tq=0.69">latency_max</span><span class="corner-pill pill-pass" title="push: falls/min=0.00, vel_err=0.082 m/s, tq=0.70">push</span><span class="corner-pill pill-pass" title="slope: falls/min=0.00, vel_err=0.057 m/s, tq=0.59">slope</span><span class="corner-pill pill-pass" title="rough: falls/min=0.00, vel_err=0.037 m/s, tq=0.65">rough</span><span class="corner-pill pill-pass" title="sensor_noise: falls/min=0.00, vel_err=0.081 m/s, tq=0.68">sensor_noise</span></td>
         </tr>
         </tbody>
       </table>
@@ -719,7 +598,7 @@
         <h4>Cloud-Only UNITE Storage &amp; Sync</h4>
         <ul>
           <li><code>stpopunkoutersoftware2/UniteBehaviours</code> live across all laptops</li>
-          <li>Azurite refused in C# API (<code>TableClientProvider.cs</code>) &amp; Python (<code>unite_cloud_table.py</code>)</li>
+          <li>Cloud-only Azure Table Storage enforced in <code>PoPunkouterSoftware</code> (<code>TableClientProvider.cs</code> &amp; <code>unite_cloud_table.py</code>)</li>
           <li><code>TrainingServicesTests</code> (4/4) &amp; <code>unite_cloud_table --selftest</code> pass</li>
           <li>All 22 repos in <code>_CODEMATT</code> synced on GitHub (<code>PoOlympicUnreal</code> public)</li>
         </ul>

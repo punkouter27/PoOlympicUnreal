@@ -93,7 +93,7 @@ bool FPoOlympicZeroAllocObsActionTest::RunTest(const FString& Parameters)
 	for (int32 i = 0; i < 28; ++i) RawAct[i] = 100.0f; // Force clip check
 	float Targets[28] = { 0 };
 
-	for (EUniteCreatureId Id : { EUniteCreatureId::UnitreeR1A5, EUniteCreatureId::Matt, EUniteCreatureId::Zombie, EUniteCreatureId::Grandma, EUniteCreatureId::Kim })
+	for (EUniteCreatureId Id : { EUniteCreatureId::UnitreeR1A5 })
 	{
 		FUniteContractBridge::BuildObs(Id, JPos, JVel, Quat, AngVel, PrevAct, Cmd, 0.25f, Obs);
 		TestTrue(TEXT("Projected gravity Z is -1 for identity quat"), FMath::IsNearlyEqual(Obs[89], -1.0f, 1e-5f));

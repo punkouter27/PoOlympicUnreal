@@ -2,11 +2,7 @@
   "_comment": "PoOlympicUnreal real-Earth world contract (UNITE v3.1, RULES.md R18/R19/R35/R37). Checked by PoPunkouterSoftware/docs/unite/tools/check_training.py world data/world.json.",
   "app": "PoOlympicUnreal",
   "creatures": [
-    "unitree_r1_a5",
-    "kim",
-    "grandma",
-    "zombie",
-    "matt"
+    "unitree_r1_a5"
   ],
   "gravity": [0.0, 0.0, -9.81],
   "units": "SI (m, kg, s, rad)",

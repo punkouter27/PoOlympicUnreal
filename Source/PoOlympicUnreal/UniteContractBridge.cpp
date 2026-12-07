@@ -107,28 +107,8 @@ bool FUniteContractBridge::VerifySidecar(
 			UniteContract_unitree_r1_a5::kInterfaceSha256, UniteContract_unitree_r1_a5::kMorphologySha256,
 			UniteContract_unitree_r1_a5::kPhysicsSha256, UniteContract_unitree_r1_a5::kContractVersion,
 			UniteContract_unitree_r1_a5::kNObs, UniteContract_unitree_r1_a5::kNAction, Sidecar, bRequirePortable, OutReason);
-	case EUniteCreatureId::Kim:
-		return VerifyAgainstHashes(
-			UniteContract_kim::kInterfaceSha256, UniteContract_kim::kMorphologySha256,
-			UniteContract_kim::kPhysicsSha256, UniteContract_kim::kContractVersion,
-			UniteContract_kim::kNObs, UniteContract_kim::kNAction, Sidecar, bRequirePortable, OutReason);
-	case EUniteCreatureId::Grandma:
-		return VerifyAgainstHashes(
-			UniteContract_grandma::kInterfaceSha256, UniteContract_grandma::kMorphologySha256,
-			UniteContract_grandma::kPhysicsSha256, UniteContract_grandma::kContractVersion,
-			UniteContract_grandma::kNObs, UniteContract_grandma::kNAction, Sidecar, bRequirePortable, OutReason);
-	case EUniteCreatureId::Zombie:
-		return VerifyAgainstHashes(
-			UniteContract_zombie::kInterfaceSha256, UniteContract_zombie::kMorphologySha256,
-			UniteContract_zombie::kPhysicsSha256, UniteContract_zombie::kContractVersion,
-			UniteContract_zombie::kNObs, UniteContract_zombie::kNAction, Sidecar, bRequirePortable, OutReason);
-	case EUniteCreatureId::Matt:
-		return VerifyAgainstHashes(
-			UniteContract_matt::kInterfaceSha256, UniteContract_matt::kMorphologySha256,
-			UniteContract_matt::kPhysicsSha256, UniteContract_matt::kContractVersion,
-			UniteContract_matt::kNObs, UniteContract_matt::kNAction, Sidecar, bRequirePortable, OutReason);
 	default:
-		OutReason = TEXT("policy incompatible: unknown or BYE creature id");
+		OutReason = TEXT("policy incompatible: creature has no adopted UNITE v3 contract (R28)");
 		return false;
 	}
 }
@@ -175,18 +155,6 @@ void FUniteContractBridge::BuildObs(
 	case EUniteCreatureId::UnitreeR1A5:
 		UniteContract_unitree_r1_a5::BuildObs(RoleJointPos, RoleJointVel, PelvisQuatWxyz, PelvisAngVel, PrevAction, CmdVxVyWz, GaitPhase, OutObs131);
 		break;
-	case EUniteCreatureId::Kim:
-		UniteContract_kim::BuildObs(RoleJointPos, RoleJointVel, PelvisQuatWxyz, PelvisAngVel, PrevAction, CmdVxVyWz, GaitPhase, OutObs131);
-		break;
-	case EUniteCreatureId::Grandma:
-		UniteContract_grandma::BuildObs(RoleJointPos, RoleJointVel, PelvisQuatWxyz, PelvisAngVel, PrevAction, CmdVxVyWz, GaitPhase, OutObs131);
-		break;
-	case EUniteCreatureId::Zombie:
-		UniteContract_zombie::BuildObs(RoleJointPos, RoleJointVel, PelvisQuatWxyz, PelvisAngVel, PrevAction, CmdVxVyWz, GaitPhase, OutObs131);
-		break;
-	case EUniteCreatureId::Matt:
-		UniteContract_matt::BuildObs(RoleJointPos, RoleJointVel, PelvisQuatWxyz, PelvisAngVel, PrevAction, CmdVxVyWz, GaitPhase, OutObs131);
-		break;
 	default:
 		std::memset(OutObs131, 0, sizeof(float) * kNObs);
 		break;
@@ -198,10 +166,6 @@ void FUniteContractBridge::MapAction(EUniteCreatureId Id, const float* RawAction
 	switch (Id)
 	{
 	case EUniteCreatureId::UnitreeR1A5: UniteContract_unitree_r1_a5::MapAction(RawAction28, OutRoleTargets28); break;
-	case EUniteCreatureId::Kim:         UniteContract_kim::MapAction(RawAction28, OutRoleTargets28); break;
-	case EUniteCreatureId::Grandma:     UniteContract_grandma::MapAction(RawAction28, OutRoleTargets28); break;
-	case EUniteCreatureId::Zombie:      UniteContract_zombie::MapAction(RawAction28, OutRoleTargets28); break;
-	case EUniteCreatureId::Matt:        UniteContract_matt::MapAction(RawAction28, OutRoleTargets28); break;
 	default: std::memset(OutRoleTargets28, 0, sizeof(float) * kNAction); break;
 	}
 }

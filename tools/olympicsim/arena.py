@@ -29,6 +29,9 @@ from .rules import (
 ROOT = Path(__file__).resolve().parents[2]
 UNITE_ROOT = ROOT.parent / "PoPunkouterSoftware" / "docs" / "unite"
 WORLD_JSON = ROOT / "data" / "world.json"
+BRAINS_DIR = ROOT / "unite" / "brains"
+DEFAULT_WALK_POLICY = BRAINS_DIR / "r1_walk_v12_portable" / "policy.onnx"
+DEFAULT_STAND_POLICY = BRAINS_DIR / "r1_stand_v5_portable" / "policy.onnx"
 
 _GEN_CACHE: dict[str, object] = {}
 

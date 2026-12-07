@@ -53,12 +53,17 @@ def load_unite_contract(creature_id: str):
 
 
 def pick_r1_onnx() -> tuple[Path, str]:
-    for run in ("r1_walk_v8_portable", "r1_walk_v7_portable", "r1_walk_v6_portable", "r1_walk_v5_portable", "r1_walk_v3_poolympic"):
+    bundled_dir = REPO / "unite" / "brains"
+    for name in ("r1_walk_v12_portable", "r1_stand_v5_portable"):
+        p = bundled_dir / name / "policy.onnx"
+        if p.is_file():
+            return p, name
+    for run in ("r1_walk_v12_portable", "r1_stand_v5_portable"):
         p = RUNS_DIR / run / "policy.onnx"
         if p.is_file():
             return p, run
-    fallback = REPO / "agents" / "unitree_r1_a5" / "policy.onnx"
-    return fallback, "bundled_unitree_r1_a5"
+    fallback = bundled_dir / "r1_walk_v12_portable" / "policy.onnx"
+    return fallback, "r1_walk_v12_portable"
 
 
 def draw_badge(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str,

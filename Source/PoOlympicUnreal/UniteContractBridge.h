@@ -2,12 +2,8 @@
 
 #include "CoreMinimal.h"
 
-// Authoritative generated UNITE v3.1 C++ contracts (R6-R14, R26, R34). Never hand-copied.
+// Authoritative generated UNITE v3 C++ contract (R6-R14, R26, R34). Never hand-copied.
 #include "unite/unitree_r1_a5.gen.h"
-#include "unite/kim.gen.h"
-#include "unite/grandma.gen.h"
-#include "unite/zombie.gen.h"
-#include "unite/matt.gen.h"
 
 UENUM(BlueprintType)
 enum class EUniteCreatureId : uint8

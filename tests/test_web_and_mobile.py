@@ -28,10 +28,6 @@ def test_web_showcase_build_and_assets():
         "data/voices.json",
         "data/registry.json",
         "unite/unitree_r1_a5.gen.js",
-        "unite/matt.gen.js",
-        "unite/kim.gen.js",
-        "unite/grandma.gen.js",
-        "unite/zombie.gen.js",
     ):
         assert (dist / rel).is_file(), f"Missing web dist artifact: {rel}"
 

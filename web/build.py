@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 UNITE_CREATURES = ROOT.parent / "PoPunkouterSoftware" / "docs" / "unite" / "creatures"
 WEB = ROOT / "web"
 DIST = WEB / "dist"
-CREATURES = ("unitree_r1_a5", "matt", "zombie", "grandma", "kim")
+CREATURES = ("unitree_r1_a5",)
 
 
 def _git_short_sha() -> str:
