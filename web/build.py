@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 from datetime import UTC, datetime
@@ -30,8 +31,13 @@ def build() -> Path:
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True, exist_ok=True)
 
-    for fname in ("index.html", "viewer.html", "diag.html", "style.css", "idle.js", "staticwebapp.config.json"):
+    for fname in ("index.html", "viewer.html", "diag.html", "style.css", "idle.js"):
         shutil.copy2(WEB / fname, DIST / fname)
+
+    # X-Commit on every response, so the deploy workflow (and anyone) can confirm which commit is live.
+    swa = json.loads((WEB / "staticwebapp.config.json").read_text(encoding="utf-8"))
+    swa.setdefault("globalHeaders", {})["X-Commit"] = os.environ.get("GITHUB_SHA", "").strip() or _git_short_sha()
+    (DIST / "staticwebapp.config.json").write_text(json.dumps(swa, indent=2) + "\n", encoding="utf-8")
 
     data_out = DIST / "data"
     data_out.mkdir(parents=True, exist_ok=True)
