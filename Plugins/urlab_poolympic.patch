@@ -1,4 +1,4 @@
-﻿From de2582bf3484089b8b999a48d4a6094e17ce8409 Mon Sep 17 00:00:00 2001
+From de2582bf3484089b8b999a48d4a6094e17ce8409 Mon Sep 17 00:00:00 2001
 From: PoSlap <punkouter26@gmail.com>
 Date: Wed, 21 Oct 2026 14:28:05 -0400
 Subject: [PATCH 01/13] Pin MuJoCo to 3.10.0 (match PoSlap trainer)
