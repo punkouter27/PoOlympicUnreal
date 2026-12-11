@@ -15,8 +15,8 @@
 - **Strict verification & refusal:** Load only verified, portable brains (`--verify-sidecar --require-portable`, R14/R41); never migrate legacy Unity ML-Agents `.onnx` files (R22–R23).
 - **Unreal render pipeline (R29–R34):** Drive `SK_<id>_Proxy` from MuJoCo transforms, retarget to display meshes, keep Chaos off creatures, cap cosmetic foot IK at 2 cm, and use zero-alloc NNE CPU inference.
 
-## Verification
+## Verification & Agent Rules
 
-- Tests & lint: `uv run ruff check .` and `uv run pytest -q`
-- Static web build: `uv run python web/build.py`
-- Full gate: `scripts/verify_all.ps1` (add `-Unreal` for UE 5.8 build & automation tests)
+- Tests & lint: `uv run ruff check .` and targeted `uv run pytest <changed> -q`
+- Static web build: `uv run python web/build.py`; full gate: `scripts/verify_all.ps1` (`-Unreal` for UE 5.8)
+- Only run tests related to recently changed functionality — never run ALL tests. Always ask 3 follow-up questions on the work just done. Any answer over 100 words must include a simple TL;DR of 20 words or less.
