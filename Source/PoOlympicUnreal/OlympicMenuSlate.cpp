@@ -7,6 +7,8 @@
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/Layout/SScaleBox.h"
+#include "Widgets/Layout/SWrapBox.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/Text/STextBlock.h"
@@ -94,6 +96,8 @@ TSharedRef<SWidget> SOlympicOverlayWidget::BuildMainMenuUI()
 				return FReply::Handled();
 			})
 			[
+				SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+				[
 				SNew(STextBlock)
 				.Justification(ETextJustify::Center)
 				.Text_Lambda([this, Cid]()
@@ -101,6 +105,7 @@ TSharedRef<SWidget> SOlympicOverlayWidget::BuildMainMenuUI()
 					const float Elo = Competition.IsValid() ? Competition->GetElo(Cid) : 1000.0f;
 					return FText::FromString(FString::Printf(TEXT("%s\nELO %.0f"), *FUniteContractBridge::ToDisplayName(Cid), Elo));
 				})
+				]
 			]
 		];
 	}
@@ -118,6 +123,8 @@ TSharedRef<SWidget> SOlympicOverlayWidget::BuildMainMenuUI()
 				return FReply::Handled();
 			})
 			[
+				SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+				[
 				SNew(STextBlock)
 				.Justification(ETextJustify::Center)
 				.Text_Lambda([this, i]()
@@ -128,6 +135,7 @@ TSharedRef<SWidget> SOlympicOverlayWidget::BuildMainMenuUI()
 						*UOlympicCompetitionSubsystem::MakeLaneLabel(C, i),
 						*FUniteContractBridge::ToDisplayName(C)));
 				})
+				]
 			]
 		];
 	}
@@ -167,6 +175,7 @@ TSharedRef<SWidget> SOlympicOverlayWidget::BuildMainMenuUI()
 			+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 8.0f)
 			[
 				SNew(STextBlock)
+				.AutoWrapText(true)
 				.ColorAndOpacity(FLinearColor(0.96f, 0.78f, 0.25f, 1.0f))
 				.Text(FText::FromString(TEXT("PoOlympicUnreal — UNITE v3.1 Virtual Stadium (5 Athletes · 11 Events)")))
 			]
@@ -188,8 +197,8 @@ TSharedRef<SWidget> SOlympicOverlayWidget::BuildMainMenuUI()
 			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 8.0f, 0.0f, 24.0f)
 			[
-				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().AutoWidth().Padding(4.0f)
+				SNew(SWrapBox).UseAllottedSize(true)
+				+ SWrapBox::Slot().Padding(4.0f)
 				[
 					SNew(SButton)
 					.OnClicked_Lambda([this]()
@@ -200,7 +209,7 @@ TSharedRef<SWidget> SOlympicOverlayWidget::BuildMainMenuUI()
 					})
 					[ SNew(STextBlock).Text(FText::FromString(TEXT("PLAY SELECTED"))) ]
 				]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(4.0f)
+				+ SWrapBox::Slot().Padding(4.0f)
 				[
 					SNew(SButton)
 					.OnClicked_Lambda([this]()
@@ -211,7 +220,7 @@ TSharedRef<SWidget> SOlympicOverlayWidget::BuildMainMenuUI()
 					})
 					[ SNew(STextBlock).Text(FText::FromString(TEXT("RUN ALL 11"))) ]
 				]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(4.0f)
+				+ SWrapBox::Slot().Padding(4.0f)
 				[
 					SNew(SButton)
 					.OnClicked_Lambda([this]()
@@ -222,7 +231,7 @@ TSharedRef<SWidget> SOlympicOverlayWidget::BuildMainMenuUI()
 					})
 					[ SNew(STextBlock).Text(FText::FromString(TEXT("DEMO MODE"))) ]
 				]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(4.0f)
+				+ SWrapBox::Slot().Padding(4.0f)
 				[
 					SNew(SButton)
 					.OnClicked_Lambda([this]()
@@ -232,7 +241,7 @@ TSharedRef<SWidget> SOlympicOverlayWidget::BuildMainMenuUI()
 					})
 					[ SNew(STextBlock).Text(FText::FromString(TEXT("/diag"))) ]
 				]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(4.0f)
+				+ SWrapBox::Slot().Padding(4.0f)
 				[
 					SNew(SButton)
 					.OnClicked_Lambda([this]()
